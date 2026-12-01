@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Bài Mới Nhất Facebook</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #eef1f4;
+        --surface: #ffffff;
+        --surface-2: #f5f7f9;
+        --ink: #17222e;
+        --ink-2: #48586a;
+        --ink-3: #75859a;
+        --line: #dde4eb;
+        --accent: #0f5cad;
+        --accent-ink: #ffffff;
+        --accent-soft: #e3eefb;
+        --chip-bg: #e8edf2;
+        --shadow: 0 1px 2px rgba(16, 34, 54, .06), 0 10px 28px -18px rgba(16, 34, 54, .28);
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1218;
+          --surface: #161e27;
+          --surface-2: #1c2632;
+          --ink: #e8eef4;
+          --ink-2: #a9b8c7;
+          --ink-3: #7d8fa3;
+          --line: #283544;
+          --accent: #5ea3e8;
+          --accent-ink: #0b1521;
+          --accent-soft: #1d3249;
+          --chip-bg: #22303f;
+          --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 10px 28px -18px rgba(0, 0, 0, .6);
+          color-scheme: dark;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      a { color: var(--accent); }
+
+      .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 56px; }
+
+      /* ---- Header ---- */
+      .lede { margin: 6px 0 4px; font-size: 1.55rem; line-height: 1.25; font-weight: 800; letter-spacing: -.01em; }
+      .sub { margin: 0; color: var(--ink-2); font-size: .95rem; max-width: 60ch; }
+      .snapshot {
+        display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+        margin: 16px 0 0; padding: 10px 14px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        font-size: .875rem; color: var(--ink-2);
+      }
+      .snapshot .dot { width: 8px; height: 8px; border-radius: 50%; background: #2f9e5f; flex: none; }
+      .snapshot strong { color: var(--ink); font-weight: 600; }
+      .snapshot .sep { color: var(--ink-3); }
+
+      /* ---- Controls ---- */
+      .controls { margin-top: 22px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        appearance: none; border: 1px solid var(--line); background: var(--chip-bg);
+        color: var(--ink); border-radius: 999px; padding: 6px 14px;
+        font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer;
+        display: inline-flex; align-items: center; gap: 7px; min-height: 2.25rem;
+      }
+      .chip .cdot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+      .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .chip:focus-visible, .btn:focus-visible, .toggle:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+      .search { flex: 1 1 220px; position: relative; }
+      .search input {
+        width: 100%; font: inherit; font-size: .95rem; color: var(--ink);
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 8px 12px 8px 38px; min-height: 2.5rem;
+      }
+      .search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--ink-3); pointer-events: none; }
+      .sortbox { display: flex; align-items: center; gap: 8px; font-size: .9rem; color: var(--ink-2); }
+      .sortbox select {
+        font: inherit; font-size: .95rem; color: var(--ink);
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 8px 10px; min-height: 2.5rem; cursor: pointer;
+      }
+
+      /* ---- Feed ---- */
+      .feed { display: grid; gap: 18px; margin-top: 20px; }
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        box-shadow: var(--shadow); padding: 18px 18px 14px;
+      }
+      .card-head { display: flex; gap: 12px; align-items: flex-start; }
+      .avatar {
+        width: 46px; height: 46px; border-radius: 12px; flex: none;
+        display: grid; place-items: center; color: #fff;
+        font-weight: 800; font-size: .95rem; letter-spacing: .01em;
+      }
+      .who { min-width: 0; flex: 1; }
+      .who .name { font-weight: 700; font-size: 1rem; line-height: 1.3; }
+      .who .name a { color: var(--ink); text-decoration: none; }
+      .who .name a:hover { text-decoration: underline; }
+      .when { color: var(--ink-3); font-size: .85rem; margin-top: 2px; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+      .badge {
+        font-size: .72rem; font-weight: 700; letter-spacing: .02em;
+        background: var(--accent-soft); color: var(--accent);
+        border-radius: 999px; padding: 2px 9px; white-space: nowrap;
+      }
+      .headline { font-weight: 700; font-size: 1.06rem; line-height: 1.45; margin: 14px 0 8px; }
+      .body-text {
+        white-space: pre-wrap; overflow-wrap: anywhere;
+        font-size: .96rem; color: var(--ink); margin: 0;
+      }
+      .body-text a { overflow-wrap: anywhere; }
+      .clamp { max-height: 11.5em; overflow: hidden; position: relative; }
+      .clamp::after {
+        content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3.2em;
+        background: linear-gradient(to bottom, transparent, var(--surface));
+      }
+      .toggle {
+        appearance: none; border: 0; background: none; padding: 4px 2px; margin-top: 6px;
+        font: inherit; font-size: .92rem; font-weight: 700; color: var(--accent); cursor: pointer;
+      }
+      .media-note {
+        display: inline-flex; align-items: center; gap: 7px; margin-top: 12px;
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px;
+        padding: 6px 10px; font-size: .85rem; color: var(--ink-2);
+      }
+      .post-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+      .post-links-label { font-size: .85rem; color: var(--ink-3); font-weight: 600; }
+      .btn-sm { padding: 5px 12px; font-size: .85rem; min-height: 2.25rem; border-radius: 8px; }
+      .stats {
+        display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 14px;
+        padding-top: 12px; border-top: 1px solid var(--line);
+        font-size: .9rem; color: var(--ink-2);
+      }
+      .stats .stat { display: inline-flex; align-items: center; gap: 6px; }
+      .stats b { color: var(--ink); font-weight: 700; }
+      .stats .muted { color: var(--ink-3); }
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+        border-radius: 10px; padding: 8px 16px; font-weight: 700; font-size: .93rem;
+        min-height: 2.5rem;
+      }
+      .btn-primary { background: var(--accent); color: var(--accent-ink); }
+      .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+
+      .empty {
+        background: var(--surface); border: 1px dashed var(--line); border-radius: 14px;
+        padding: 34px 20px; text-align: center; color: var(--ink-2);
+      }
+      .empty strong { color: var(--ink); display: block; margin-bottom: 4px; }
+
+      footer { margin-top: 30px; color: var(--ink-3); font-size: .85rem; line-height: 1.6; }
+      footer p { margin: 0 0 6px; }
+
+      @media (max-width: 480px) {
+        .wrap { padding: 16px 12px 48px; }
+        .lede { font-size: 1.35rem; }
+        .card { padding: 16px 14px 12px; }
+        .sortbox { flex: 1 1 100%; }
+        .sortbox select { flex: 1; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1 class="lede">Bài mới nhất từ các trang Facebook đang theo dõi</h1>
+      <p class="sub">Mỗi trang chỉ hiện đúng 1 bài đăng mới nhất của nó — bài ghim (mục “Đáng chú ý”) đã được bỏ qua. Bài mới hơn xếp trước.</p>
+
+      <div class="snapshot" role="status">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Dữ liệu lấy lúc <strong>07:00, thứ Ba 01/12/2026</strong></span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span><strong>2</strong> trang</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span><strong>2</strong> bài mới nhất</span>
+      </div>
+
+      <section class="controls" aria-label="Lọc và sắp xếp">
+        <div class="chips" id="pageChips" role="group" aria-label="Lọc theo trang"></div>
+        <div class="row">
+          <label class="search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg>
+            <input type="search" id="searchInput" placeholder="Tìm trong nội dung bài…" aria-label="Tìm trong nội dung bài" />
+          </label>
+          <label class="sortbox">Sắp xếp
+            <select id="sortSelect" aria-label="Sắp xếp bài">
+              <option value="newest" selected>Mới nhất trước</option>
+              <option value="likes">Nhiều lượt thích nhất</option>
+              <option value="comments">Nhiều bình luận nhất</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="feed" id="feed" aria-live="polite"></section>
+
+      <footer>
+        <p>Nội dung và số liệu tương tác được chép từ bài đăng gốc trên Facebook tại thời điểm lấy dữ liệu ở trên; bấm “Xem bài trên Facebook” để đọc bản gốc và tương tác trực tiếp. Lượt chia sẻ chỉ có trong phần thống kê khi Facebook hiển thị công khai con số này.</p>
+        <p>Trang được cập nhật bằng cách quét lại các fanpage theo lịch — bài đăng mới hơn thời điểm trên sẽ xuất hiện ở lần cập nhật tiếp theo.</p>
+      </footer>
+    </main>
+
+    <script>
+      var FETCHED_AT = new Date("2026-12-01T07:00:00+07:00");
+
+      var POSTS = [
+        {
+          id: "vobu",
+          pageName: "CLB Phát Thanh ĐH Ngân Hàng - VoBU",
+          pageShort: "CLB Phát Thanh VoBU",
+          initials: "VB",
+          color: "#d9480f",
+          pageUrl: "https://web.facebook.com/ClbPhatthanhDHNH",
+          postUrl: "https://www.facebook.com/ClbPhatthanhDHNH/posts/pfbid035sy6AWut5wG8jj9j8G1ixG3qL4KWu9kFNb5AbCNGKJZR4fVWmtBjB4vpo4oUQoNel",
+          timeISO: "2026-11-28T20:00:00+07:00",
+          timeLabel: "Thứ Bảy, 28/11/2026 · 20:00",
+          headline: "[VoBU | NHẮC NHỞ CHECK MAIL KẾT QUẢ VÒNG 1 TUYỂN CTV V24: THE SOUND OF US]",
+          text: "🌟 Những thanh âm mới đang dần được gọi tên! Hiện tại, CLB Phát thanh đã gửi email thông báo kết quả vòng 1 đến địa chỉ email cá nhân của các bạn ứng viên.\n🌟 Các bạn hãy nhanh chóng kiểm tra hộp thư đến (Inbox), đồng thời đừng quên kiểm tra cả mục Thư rác (Spam/Junk) để không bỏ lỡ thông tin quan trọng nhé!\n🌟 Đặc biệt, hãy đọc kỹ nội dung email và thực hiện các hướng dẫn được đính kèm. Đừng quên phản hồi trong thời hạn quy định để không bỏ lỡ cơ hội trở thành một phần của đại gia đình Nhà Cam nha!\n🎙️ Một hành trình mới đang chờ những thanh âm phù hợp. Tụi mình rất mong được gặp các bạn trong chặng đường sắp tới!\nTHE SOUND OF US – EVERY VOICE, ONE STORY!\n------------------------------------------------------------\nTHÔNG TIN TUYỂN CTV V24\n🌱 Vòng 1 - SIGNAL: Điền CV (Từ ngày 13/11/2026 - ngày 27/11/2026)\n🌱 Vòng 2 - RESONANCE: Phỏng vấn (Ngày 29/11/2026)\nVị trí ứng tuyển:\n🔎 Ban Phát thanh\n🔎 Ban Truyền thông - Kỹ thuật\n🔎 Ban Sự kiện\n👥 Đối tượng tham gia: Toàn thể sinh viên Trường Đại học Ngân hàng TP.HCM.\n------------------------------------------------------------\nCÁCH THỨC THAM GIA\n- Thời gian mở link đăng ký: 20h00 ngày 13/11/2026 đến 23h59 ngày 27/11/2026.\n- Link đăng ký ứng tuyển CTV V24: https://forms.gle/KHLTW3P97fZxiuP2A\n- Tham khảo CV tại đây nhé: https://shorturl.at/2ysTQ\nNgoài ra, bạn cũng có thể tự tạo CV cho chính mình.\n------------------------------------------------------------\nTHÔNG TIN LIÊN HỆ\n📩 Email: clb.phatthanh@hub.edu.vn\n🌐 Fanpage: CLB Phát Thanh ĐH Ngân Hàng - VoBU\n🌟Trưởng BTC: Nguyễn Thị Mỹ Tiên\n📞SĐT: 0962296167",
+          media: "1 ảnh đồ họa kèm bài",
+          links: [
+            { label: "Form đăng ký CTV V24", href: "https://forms.gle/KHLTW3P97fZxiuP2A" },
+            { label: "Tham khảo CV", href: "https://shorturl.at/2ysTQ" },
+            { label: "Email: clb.phatthanh@hub.edu.vn", href: "mailto:clb.phatthanh@hub.edu.vn" }
+          ],
+          likes: 14,
+          likesDetail: "",
+          comments: 6,
+          shares: null
+        },
+        {
+          id: "taichinh",
+          pageName: "Đoàn Hội Khoa Tài Chính - Trường Đại học Ngân Hàng TP.HCM",
+          pageShort: "Đoàn Hội Khoa Tài Chính",
+          initials: "TC",
+          color: "#0b7285",
+          pageUrl: "https://web.facebook.com/DoanHoikhoaTaichinh.HUB",
+          postUrl: "https://www.facebook.com/DoanHoikhoaTaichinh.HUB/posts/pfbid0iM3NSo2JqmgqxmDY5NqaHWS7ZrZJJcz61S7ncHHkJrsFdQtSRQWZAdRqhcLZWRugl",
+          timeISO: "2026-11-30T19:00:00+07:00",
+          timeLabel: "Thứ Hai, 30/11/2026 · 19:00",
+          headline: "[ĐHKTC - CUỘC THI NHÀ QUẢN LÝ TÀI CHÍNH CÁ NHÂN THÔNG THÁI] 🔥 KẾT QUẢ CHUNG KẾT CUỘC THI NHÀ QUẢN LÝ TÀI CHÍNH CÁ NHÂN THÔNG THÁI - CHỦ ĐỀ “FINANCIAL MASTERY” 🔥",
+          text: "[ĐHKTC - CUỘC THI NHÀ QUẢN LÝ TÀI CHÍNH CÁ NHÂN THÔNG THÁI]\n🔥 KẾT QUẢ CHUNG KẾT CUỘC THI NHÀ QUẢN LÝ TÀI CHÍNH CÁ NHÂN THÔNG THÁI - CHỦ ĐỀ “FINANCIAL MASTERY” 🔥\n💙 Hành trình chinh phục tri thức đã chính thức khép lại! Suốt chặng đường từ vòng loại đến chung kết, các thí sinh đã thể hiện tài năng, bản lĩnh và tinh thần học hỏi không ngừng. Mỗi phần thi không chỉ là thách thức, mà còn là cơ hội để các bạn bứt phá và tỏa sáng. Sau những màn tranh tài và đấu trí đầy kịch tính và căng thẳng, Chung kết cuộc thi NHÀ QUẢN LÝ TÀI CHÍNH CÁ NHÂN THÔNG THÁI - “FINANCIAL MASTERY” đã chính thức khép lại với biết bao cung bậc cảm xúc khó quên. Đêm Chung kết chính là nơi các đội thi khẳng định bản lĩnh, tư duy chiến lược hướng đến ngôi vị cao nhất.\n🏆 Ban Tổ Chức xin nhiệt liệt chúc mừng 4 đội thi đã xuất sắc ghi tên mình vào bảng vàng chung cuộc. Chiếc cúp và những giải thưởng danh giá hôm nay chính là trái ngọt xứng đáng cho hành trình nỗ lực bền bỉ, tinh thần cầu tiến và bản lĩnh làm chủ dòng tiền của các bạn.\n🥇 Quán Quân: Đội Ba Cơ\n🥈 Á Quân: Đội Cents To Prosperity\n🥉 Quý Quân: Đội Upgrade\n🏅 Giải khuyến khích: Đội Compounders\n🎖️ Đội cổ vũ nồng nhiệt nhất: Đội Compounders\n💐 Bên cạnh đó, BTC xin gửi lời tri ân sâu sắc đến tất cả thí sinh đã sát cánh cùng “FINANCIAL MASTERY” từ những ngày đầu. Dù dừng chân ở chặng nào, mỗi bạn đều là một sắc màu đặc biệt, góp phần tạo nên một mùa giải rực rỡ và đáng nhớ.\n❤️ Hành trình của “FINANCIAL MASTERY” khép lại, nhưng dư âm và những giá trị mang lại vẫn sẽ tiếp tục lan tỏa – tiếp thêm sự tự tin, khơi mở tư duy tài chính và truyền lửa phát triển bản thân cho cộng đồng sinh viên kinh tế. ĐHKTC chúng mình hy vọng rằng sẽ tiếp tục nhận được sự ủng hộ nồng nhiệt từ các bạn đến cuộc thi Nhà quản lý tài chính cá nhân thông thái năm sau!\n#FINANCIAL_MASTERY\n#NQLTCCNTT\n#ĐHKTC\n-----------------------------------------------\nMọi thắc mắc xin vui lòng liên hệ:\n📞 Hotline: 0343.226.318 (Trưởng BTC: Đỗ Thanh Bình)\n📩 Email: doan.tc@hub.edu.vn\n📩 Email: lch.tc@hub.edu.vn\n📍 Fanpage: Đoàn Hội Khoa Tài Chính - Trường Đại học Ngân Hàng TP. HCM.\n-----------------------------------------------\n📝: Ban Truyền thông Đoàn - Hội khoa Tài chính\n📸: Ban Kỹ thuật Đoàn - Hội khoa Tài chính",
+          media: "",
+          links: [
+            { label: "Email: doan.tc@hub.edu.vn", href: "mailto:doan.tc@hub.edu.vn" },
+            { label: "Email: lch.tc@hub.edu.vn", href: "mailto:lch.tc@hub.edu.vn" }
+          ],
+          likes: 84,
+          likesDetail: "",
+          comments: 53,
+          shares: 3
+        }
+      ];
+
+      var state = { page: "all", query: "", sort: "newest" };
+      var feed = document.getElementById("feed");
+      var chipsBox = document.getElementById("pageChips");
+
+      function esc(s) {
+        return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+
+      function relativeTime(iso) {
+        var diffMs = FETCHED_AT - new Date(iso);
+        var mins = Math.floor(diffMs / 60000);
+        if (mins < 60) return mins + " phút trước";
+        var hours = Math.floor(mins / 60);
+        if (hours < 24) return hours + " giờ trước";
+        var days = Math.floor(hours / 24);
+        return days + " ngày trước";
+      }
+
+      function heartIcon() {
+        return '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+      }
+      function commentIcon() {
+        return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+      }
+      function shareIcon() {
+        return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg>';
+      }
+      function imageIcon() {
+        return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>';
+      }
+      function extIcon() {
+        return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>';
+      }
+
+      function cardHTML(p) {
+        var likesNote = p.likesDetail ? ' <span class="muted">(' + esc(p.likesDetail) + ")</span>" : "";
+        var linksRow = "";
+        if (p.links && p.links.length) {
+          linksRow = '<div class="post-links"><span class="post-links-label">Liên kết trong bài:</span>' +
+            p.links.map(function (l) {
+              return '<a class="btn btn-ghost btn-sm" href="' + l.href + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + "</a>";
+            }).join("") + "</div>";
+        }
+        var sharesStat = p.shares === null
+          ? '<span class="stat">' + shareIcon() + '<span class="muted">Chia sẻ: không hiển thị</span></span>'
+          : '<span class="stat">' + shareIcon() + "<b>" + p.shares + "</b> chia sẻ</span>";
+        return '' +
+        '<article class="card" data-id="' + p.id + '">' +
+          '<div class="card-head">' +
+            '<div class="avatar" style="background:' + p.color + '" aria-hidden="true">' + esc(p.initials) + "</div>" +
+            '<div class="who">' +
+              '<div class="name"><a href="' + p.pageUrl + '" target="_blank" rel="noopener noreferrer">' + esc(p.pageName) + "</a></div>" +
+              '<div class="when"><span>' + esc(relativeTime(p.timeISO)) + " · " + esc(p.timeLabel) + '</span><span class="badge">Bài mới nhất</span></div>' +
+            "</div>" +
+          "</div>" +
+          '<h2 class="headline">' + esc(p.headline) + "</h2>" +
+          '<p class="body-text clamp" id="body-' + p.id + '">' + esc(p.text) + "</p>" +
+          '<button type="button" class="toggle" data-toggle="' + p.id + '" aria-expanded="false" aria-controls="body-' + p.id + '">Xem thêm</button>' +
+          (p.media ? '<div><span class="media-note">' + imageIcon() + esc(p.media) + "</span></div>" : "") +
+          linksRow +
+          '<div class="stats">' +
+            '<span class="stat">' + heartIcon() + "<b>" + p.likes + "</b> lượt thích / cảm xúc" + likesNote + "</span>" +
+            '<span class="stat">' + commentIcon() + "<b>" + p.comments + "</b> bình luận</span>" +
+            sharesStat +
+          "</div>" +
+          '<div class="actions">' +
+            '<a class="btn btn-primary" href="' + p.postUrl + '" target="_blank" rel="noopener noreferrer">Xem bài trên Facebook ' + extIcon() + "</a>" +
+            '<a class="btn btn-ghost" href="' + p.pageUrl + '" target="_blank" rel="noopener noreferrer">Tới trang Facebook</a>' +
+          "</div>" +
+        "</article>";
+      }
+
+      function buildChips() {
+        var pages = [{ id: "all", name: "Tất cả các trang", color: "" }];
+        POSTS.forEach(function (p) { pages.push({ id: p.id, name: p.pageShort, color: p.color }); });
+        chipsBox.innerHTML = pages.map(function (pg) {
+          var dot = pg.color ? '<span class="cdot" style="background:' + pg.color + '" aria-hidden="true"></span>' : "";
+          return '<button type="button" class="chip" data-page="' + pg.id + '" aria-pressed="' + (state.page === pg.id) + '">' + dot + esc(pg.name) + "</button>";
+        }).join("");
+        chipsBox.querySelectorAll(".chip").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            state.page = btn.getAttribute("data-page");
+            chipsBox.querySelectorAll(".chip").forEach(function (b) {
+              b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+            });
+            render();
+          });
+        });
+      }
+
+      function render() {
+        var list = POSTS.filter(function (p) {
+          if (state.page !== "all" && p.id !== state.page) return false;
+          if (state.query) {
+            var hay = (p.pageName + " " + p.headline + " " + p.text).toLowerCase();
+            if (hay.indexOf(state.query) === -1) return false;
+          }
+          return true;
+        });
+        list.sort(function (a, b) {
+          if (state.sort === "likes") return b.likes - a.likes;
+          if (state.sort === "comments") return b.comments - a.comments;
+          return new Date(b.timeISO) - new Date(a.timeISO);
+        });
+        if (!list.length) {
+          feed.innerHTML = '<div class="empty"><strong>Không thấy bài nào khớp</strong>Thử bỏ bớt từ khóa hoặc chọn “Tất cả các trang”.</div>';
+          return;
+        }
+        feed.innerHTML = list.map(cardHTML).join("");
+        feed.querySelectorAll("[data-toggle]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var body = document.getElementById("body-" + btn.getAttribute("data-toggle"));
+            var open = body.classList.toggle("clamp") === false;
+            btn.textContent = open ? "Thu gọn" : "Xem thêm";
+            btn.setAttribute("aria-expanded", open ? "true" : "false");
+          });
+        });
+      }
+
+      document.getElementById("searchInput").addEventListener("input", function (e) {
+        state.query = e.target.value.trim().toLowerCase();
+        render();
+      });
+      document.getElementById("sortSelect").addEventListener("change", function (e) {
+        state.sort = e.target.value;
+        render();
+      });
+
+      buildChips();
+      render();
+    </script>
+  </body>
+</html>
