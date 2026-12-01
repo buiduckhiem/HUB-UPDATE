@@ -8,24 +8,34 @@
     <title>Bài Mới Nhất Facebook</title>
     <style>
       :root {
-        --bg: #ffffff;
+        --bg: #eef1f5;
+        --page-bg: linear-gradient(160deg, #f4f6f9 0%, #e7edf3 55%, #dde6ef 100%);
         --ink: #1a1a1a;
         --ink-2: #555f6a;
         --ink-3: #8a939e;
-        --line: #e6e8ea;
+        --line: #d8dee5;
         --link: #1a56a8;
-        --hover: #f6f7f8;
+        --hover: rgba(255, 255, 255, 0.75);
+        --glass: rgba(255, 255, 255, 0.55);
+        --glass-border: rgba(255, 255, 255, 0.7);
+        --fade: rgba(240, 244, 248, 0.97);
+        --shadow: 0 8px 28px rgba(31, 45, 61, 0.10);
         color-scheme: light;
       }
       @media (prefers-color-scheme: dark) {
         :root {
           --bg: #14161a;
+          --page-bg: linear-gradient(160deg, #191d24 0%, #14171d 55%, #101318 100%);
           --ink: #e8eaec;
           --ink-2: #a7adb6;
           --ink-3: #767e88;
           --line: #2b2f36;
           --link: #7aa7e0;
-          --hover: #1c1f24;
+          --hover: rgba(255, 255, 255, 0.09);
+          --glass: rgba(255, 255, 255, 0.05);
+          --glass-border: rgba(255, 255, 255, 0.11);
+          --fade: rgba(24, 28, 35, 0.97);
+          --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
           color-scheme: dark;
         }
       }
@@ -33,7 +43,8 @@
       html { -webkit-text-size-adjust: 100%; }
       body {
         margin: 0;
-        background: var(--bg);
+        background: var(--page-bg);
+        background-attachment: fixed;
         color: var(--ink);
         font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
         font-size: 16px;
@@ -64,21 +75,28 @@
         outline: 2px solid var(--link); outline-offset: 2px;
       }
 
-      /* ---- Posts ---- */
-      .post { padding: 26px 0; border-bottom: 1px solid var(--line); }
-      .post:first-child { padding-top: 8px; }
+      /* ---- Posts (khung kính) ---- */
+      #view-news, #drl-list, #drl-detail { padding-top: 18px; }
+      .post {
+        padding: 20px 22px; margin: 0 0 16px;
+        background: var(--glass);
+        -webkit-backdrop-filter: blur(14px) saturate(1.3);
+        backdrop-filter: blur(14px) saturate(1.3);
+        border: 1px solid var(--glass-border);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+      }
       .page-name { font-weight: 600; font-size: .95rem; }
       .page-name a { color: var(--ink); }
-      .post-title { font-size: 1.08rem; font-weight: 600; line-height: 1.45; margin: 0 0 4px; }
-      .rule-note { margin: 0 0 10px; color: var(--ink-2); font-size: .875rem; }
+      .post-title { font-size: 1.08rem; font-weight: 600; line-height: 1.45; margin: 0; }
       .body-text {
         white-space: pre-wrap; overflow-wrap: anywhere;
         margin: 8px 0 0; font-size: .97rem;
       }
-      .clamp { max-height: 10.5em; overflow: hidden; position: relative; }
+      .clamp { max-height: 6.6em; overflow: hidden; position: relative; }
       .clamp::after {
-        content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3em;
-        background: linear-gradient(to bottom, transparent, var(--bg));
+        content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2.6em;
+        background: linear-gradient(to bottom, transparent, var(--fade));
       }
       .toggle {
         appearance: none; border: 0; background: none; cursor: pointer;
@@ -89,25 +107,34 @@
       /* ---- Section list (ĐRL) ---- */
       .section-row {
         display: flex; align-items: baseline; gap: 12px; width: 100%;
-        appearance: none; border: 0; background: none; cursor: pointer; text-align: left;
-        padding: 18px 4px; border-bottom: 1px solid var(--line); color: var(--ink);
+        appearance: none; cursor: pointer; text-align: left;
+        padding: 16px 18px; margin: 0 0 12px; color: var(--ink);
+        background: var(--glass);
+        -webkit-backdrop-filter: blur(14px) saturate(1.3);
+        backdrop-filter: blur(14px) saturate(1.3);
+        border: 1px solid var(--glass-border);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
       }
       .section-row:hover { background: var(--hover); }
       .section-main { flex: 1; min-width: 0; }
       .section-name { font-weight: 600; font-size: 1rem; display: block; }
-      .section-desc { color: var(--ink-2); font-size: .9rem; display: block; margin-top: 2px; }
       .section-count { color: var(--ink-3); font-size: .9rem; white-space: nowrap; }
 
       .back {
         appearance: none; border: 0; background: none; cursor: pointer;
         padding: 6px 0; color: var(--link); font-size: .95rem;
       }
-      .section-head { margin: 10px 0 2px; font-size: 1.2rem; font-weight: 600; }
-      .section-sub { margin: 0; color: var(--ink-2); font-size: .92rem; }
-      .none-note { padding: 26px 0; color: var(--ink-2); border-bottom: 1px solid var(--line); }
-
-      .foot-note { margin-top: 34px; color: var(--ink-3); font-size: .85rem; line-height: 1.6; }
-      .foot-note p { margin: 0; }
+      .section-head { margin: 10px 0 14px; font-size: 1.2rem; font-weight: 600; }
+      .none-note {
+        padding: 20px 22px; color: var(--ink-2);
+        background: var(--glass);
+        -webkit-backdrop-filter: blur(14px) saturate(1.3);
+        backdrop-filter: blur(14px) saturate(1.3);
+        border: 1px solid var(--glass-border);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+      }
 
       [hidden] { display: none !important; }
 
@@ -115,12 +142,13 @@
         .wrap { padding: 20px 16px 48px; }
         .tabs { gap: 20px; }
         .tab { font-size: .95rem; }
+        .post { padding: 16px 18px; border-radius: 16px; }
       }
     </style>
   </head>
   <body>
     <main class="wrap">
-      <p class="updated">Cập nhật dữ liệu: 01/12/2026 · 12:56</p>
+      <p class="updated">Cập nhật dữ liệu: 01/12/2026 · 14:01</p>
 
       <nav class="tabs" role="tablist" aria-label="Chế độ xem">
         <button type="button" class="tab" id="tab-news" role="tab" aria-selected="true" aria-controls="view-news">Những tin mới nhất</button>
@@ -134,9 +162,6 @@
         <div id="drl-detail" hidden></div>
       </section>
 
-      <footer class="foot-note">
-        <p>Phân loại theo bảng điểm rèn luyện của Trường; bài chưa chắc chắn được để ở mục “Cần bạn xác định”.</p>
-      </footer>
     </main>
 
     <script>
@@ -148,7 +173,7 @@
           postUrl: "https://www.facebook.com/reel/1645807310355725",
           timeISO: "2026-12-01T10:35:00+07:00",
           headline: "HUB NEWS – SỐ 11 | HUB CHUYỂN MÌNH – VƯƠN TẦM PHÁT TRIỂN",
-          text: "HUB NEWS – SỐ 11 | HUB CHUYỂN MÌNH – VƯƠN TẦM PHÁT TRIỂN — bản tin video (reel) số 11 của Trường Đại học Ngân hàng TP. Hồ Chí Minh. Trang chính thức của trường (138K người theo dõi, đã xác minh)."
+          text: "HUB NEWS – SỐ 11 | HUB CHUYỂN MÌNH – VƯƠN TẦM PHÁT TRIỂN — bản tin video (reel) số 11 của Trường Đại học Ngân hàng TP. Hồ Chí Minh."
         },
         {
           id: "taichinh",
@@ -184,16 +209,16 @@
           postUrl: "https://www.facebook.com/NetdepSinhvienDHNH/posts/pfbid02T2WRM8sysn8a1xq4nmWDvn6nesTW9dmePYXN9BLCS2JEqxm1VygS6zMny17JPcA4l",
           timeISO: "2026-11-30T23:36:00+07:00",
           headline: "FACT: TỔ CHỨC NÀO ĐÓ PHẢI ĐÓNG FORM ĐĂNG KÝ THAM GIA BÁN KẾT SAU 5 TIẾNG MỞ ĐƠN VÌ BỊ KHỦNG BỐ SỐ LƯỢNG",
-          text: "FACT: TỔ CHỨC NÀO ĐÓ PHẢI ĐÓNG FORM ĐĂNG KÝ THAM GIA BÁN KẾT SAU 5 TIẾNG MỞ ĐƠN VÌ BỊ KHỦNG BỐ SỐ LƯỢNG\n\nTrang Miss & Mister HUB - Nét Đẹp Sinh Viên Ngân Hàng (12K người theo dõi) — trang mới được tìm thấy qua bài chia sẻ của SaigonISB và đã được nhấn Theo dõi."
+          text: "FACT: TỔ CHỨC NÀO ĐÓ PHẢI ĐÓNG FORM ĐĂNG KÝ THAM GIA BÁN KẾT SAU 5 TIẾNG MỞ ĐƠN VÌ BỊ KHỦNG BỐ SỐ LƯỢNG"
         },
         {
           id: "saigonisb",
-          pageName: "Viện Đào Tạo Quốc Tế - Trường ĐH Ngân Hàng TP.HCM",
-          pageUrl: "https://www.facebook.com/saigonisb.hub",
-          postUrl: "https://www.facebook.com/saigonisb.hub/posts/pfbid02xZo7MMXEJF56a6XhUZWRCNi9JNfYS4cFshDR9ch3LsgqKH1mrr5o4gzQK9WW5C6cl",
-          timeISO: "2026-11-30T22:05:00+07:00",
-          headline: "Chúc mừng Yến Vy đạt tấm vé vào thẳng chung kết cuộc thi Miss & Mister HUB - Nét Đẹp Sinh Viên Ngân Hàng 🎉",
-          text: "Chúc mừng Yến Vy đạt tấm vé vào thẳng chung kết cuộc thi Miss & Mister HUB - Nét Đẹp Sinh Viên Ngân Hàng 🎉 Hãy cùng dõi theo và cổ vũ cho Vy nhé!"
+          pageName: "Miss & Mister HUB - Nét Đẹp Sinh Viên Ngân Hàng",
+          pageUrl: "https://www.facebook.com/NetdepSinhvienDHNH",
+          postUrl: "https://www.facebook.com/NetdepSinhvienDHNH/posts/pfbid09eHFL6RgkuetjfUXDHcZEvd3TX2s2f5Vysxo9ZPUkATDXFJ4M31tgqptD4g6z6zml",
+          timeISO: "2026-11-30T20:00:00+07:00",
+          headline: "[MISS & MISTER HUB 2026] CẬP NHẬT TOP 5 BẢNG XẾP HẠNG THÍ SINH ĐƯỢC YÊU THÍCH NHẤT - VÀO THẲNG CHUNG KẾT",
+          text: "[MISS & MISTER HUB 2026] CẬP NHẬT TOP 5 BẢNG XẾP HẠNG THÍ SINH ĐƯỢC YÊU THÍCH NHẤT - VÀO THẲNG CHUNG KẾT\n----------------------------------\nLink web bình chọn: missmisterhub.1vote.vn\nLink đăng ký tham gia cổ vũ Vòng Bán kết: https://forms.gle/LqnsiYHTqP5vw8Nf9\n----------------------------------\nCùng điểm qua Top 5 thí sinh đang tạm thời dẫn đầu bảng xếp hạng Thí sinh được yêu thích nhất tính đến 19:50 30/11 nhé!\nMỗi lượt bình chọn chính là động lực tiếp thêm cơ hội cho các thí sinh trên hành trình chinh phục danh hiệu Thí sinh được yêu thích nhất. Cổng bình chọn 1Vote của Eventista vẫn đang mở, bình chọn ngay!\nThí sinh nhận được lượt bình chọn cao nhất sẽ nhận danh hiệu “Thí sinh được yêu thích nhất” cùng tấm vé vào thẳng Chung kết.\n----------------------------------\nTIMELINE CUỘC THI:\n➤ Thời gian đăng ký dự thi: 29/10/2026 - 18/11/2026\n➤ Vòng Sơ loại: 22/11/2026\n➤ Vòng Chinh phục 28/11/2026 - 05/12/2026\n➤ Vòng Bán kết: 05/12/2026\n➤ Vòng chung kết: 20/12/2026\nLIÊN HỆ:\nBan Tổ chức Cuộc thi Nét đẹp sinh viên Đại học Ngân hàng 2026\nĐoàn Thanh niên – Hội Sinh viên Trường Đại học Ngân hàng TP. Hồ Chí Minh\nĐịa chỉ: Văn phòng Đoàn – Hội, cơ sở 56 Hoàng Diệu 2, TP. Hồ Chí Minh.\nE-mail: Missbanking@hub.edu.vn, Doanthanhnien@hub.edu.vn\nĐ/c Hoàng Xuân Tùng – Thường trực Ban Tổ chức: 0982.699.826\nĐ/c Phạm Tuấn – Trưởng Khối Vận hành: 0867.887.498\nKênh truyền thông chính thức: Miss & Mister HUB - Nét Đẹp Sinh Viên Ngân Hàng và Youth HUB Community\n#MissAndMisterHUB2026\n#NetDepSinhVienHUB\n#TinhHoaSinhVienHUB\n#Eventista #1Zone #1vote #fanengagement"
         },
         {
           id: "guitar",
@@ -211,7 +236,7 @@
           postUrl: "https://www.facebook.com/doan.ktqt.hub/posts/pfbid0bbdfufh9QQhK4145L9wsxtbtJhbKqGY3XqbB8bvETmyeyhTLQMHxWVakiYhXm95Ql",
           timeISO: "2026-11-30T20:01:00+07:00",
           headline: "[WISEX 2026_TALKSHOW 'RANH GIỚI'] Giới thiệu MC Phương Uyên và MC Phú Vinh",
-          text: "[WISEX 2026_TALKSHOW 'RANH GIỚI'] Giới thiệu MC Phương Uyên và MC Phú Vinh — hai MC sẽ dẫn dắt talkshow WISEX \"Ranh Giới\", diễn ra lúc 17h00 ngày 03/12/2026."
+          text: "[WISEX 2026_TALKSHOW “RANH GIỚI”]\nGIỚI THIỆU MC TALKSHOW - RANH GIỚI\n____________________\nThông tin chi tiết talkshow: https://heyzine.com/flip-book/8556148344.html#page/1\n____________________\nMột câu chuyện lôi cuốn thì không thể thiếu một người dẫn truyện hay, một chương trình hấp dẫn thì không thể không kể đến người MC duyên dáng.\nKhông chỉ làm chủ sân khấu, MC còn là chiếc cầu nối gắn kết giữa hai bờ sân khấu và khán đài, đưa bầu không khí bùng nổ hơn bao giờ hết. Vì vậy, ngay tại WISEX 2026, Ban tổ chức vô cùng trân trọng giới thiệu bộ đôi dẫn dắt sáng giá - MC Phương Uyên và MC Phú Vinh.\nMC Phương Uyên - Top 12 người dẫn chương trình HUB 2024, không chỉ là người giữa nhịp cho chương trình mà còn thể hiện được phong thái chuyên nghiệp và khả năng điều phối ấn tượng qua bề dày kinh nghiệm dẫn chương trình tại các sự kiện:\nHội thao truyền thống HUB, Hội diễn truyền thống HUB, chương trình âm nhạc VIỆT NAM QUÊ HƯƠNG TÔI..\nCuộc thi học thuật UYP, IBQ,…\nToạ đàm Nghiên cứu Khoa học, hội thảo học thuật..\nTalkshow WISEX, Chuỗi cung ứng bền vững tuần hoàn..\nChào đón Tân Sinh Viên khoa, Teambuilding khuấy động\nLễ kỷ niệm 95 thành lập Đoàn TNCS HCM HUB\nChuỗi giải đấu ESPORT\nMC Phú Vinh - Là một MC song ngữ Anh Việt và là Nam Vương Nét đẹp sinh viên Ngân hàng 2024, anh sở hữu tư duy sắc bén cùng lối dẫn dắt chỉn chu, chuyên nghiệp, hứa hẹn sẽ mang đến màn kết hợp tung hứng tinh tế và đầy cuốn hút.\nVới sự kết hợp của hai gương mặt “vàng” đầy sức hút này, chương trình Giáo dục giới tính WISEX 2026 - Talkshow RANH GIỚI hứa hẹn sẽ là một đêm sự kiện thăng hoa, đưa khán giả chạm đến mọi cung bậc cảm xúc.\nHãy cùng đếm ngược để đồng hành cùng MC Phương Uyên và MC Phú Vinh viết nên những khoảnh khắc đầy ấn tượng, gắn kết mọi trái tim nhé !!\n#WISEX2026\n#RANHGIỚI\n#FIE_HUB\n____________________\nTruyền thông: Hoài Ngọc\nKỹ thuật: Khánh Như, Phương Nghi\n____________________\nQUYỀN LỢI KHI THAM GIA TALKSHOW “RANH GIỚI”\nPhá bỏ ranh giới – Mở rộng góc nhìn: Cùng nhìn nhận câu chuyện chuyển giới dưới nhiều góc độ, khám phá những ranh giới vô hình trong nhận thức, định kiến và cách chúng ta nhìn nhận người khác. Đồng thời, lắng nghe những chia sẻ thực tế từ các chuyên gia trong lĩnh vực tâm lý, sức khỏe và xã hội để thêm đồng cảm, thấu hiểu và cởi mở hơn.\nTham gia là có quà: Hàng loạt phần quà thú vị đến từ các Nhà tài trợ, từ những vật phẩm đáng yêu đến các voucher hấp dẫn, đang chờ các bạn rinh về!\nCộng điểm phân loại đoàn viên: Sinh viên Trường Đại học Ngân hàng TP.HCM khi tham gia Talkshow sẽ được ghi nhận và cộng điểm phân loại đoàn viên theo quy định của chương trình.\nGặp gỡ những khách mời đặc biệt: Cùng gặp gỡ và lắng nghe những vị khách mời đặc biệt của “RANH GIỚI” nhé!\nNhững câu chuyện chân thật, những trải nghiệm thú vị và những góc nhìn mới mẻ đang chờ bạn khám phá. Biết đâu, bạn sẽ tìm thấy một điều gì đó thật hay và ý nghĩa cho riêng mình!\n____________________\nTHÔNG TIN TALKSHOW “RANH GIỚI”:\nĐối tượng tham gia: Sinh viên trường Đại học Ngân hàng Thành phố Hồ Chí Minh\nĐịa điểm: Hội trường lớn trường Đại học Ngân hàng Thành phố Hồ Chí Minh (cơ sở 56 Hoàng Diệu 2, Phường Thủ Đức, Thành phố Hồ Chí Minh).\nThời gian: 17h00 ngày 03/12/2026\n____________________\nMỌI THẮC MẮC VỀ CHƯƠNG TRÌNH VUI LÒNG LIÊN HỆ:\nFanpage: WISEX (https://www.facebook.com/gdgtwisex)\nFanpage: Đoàn Khoa Kinh tế Quốc tế (https://www.facebook.com/doan.ktqt.hub)\nEmail: gdgt.wisex@gmail.com\nHotline: 0399780174 (Trưởng BTC - Ms. Thu Thuỷ)\n____________________\nHãy theo dõi chúng mình để không bỏ lỡ những thông tin mới nhất nhé!"
         },
         {
           id: "qtkd",
@@ -220,7 +245,7 @@
           postUrl: "https://www.facebook.com/doankhoaqtkdhub/posts/pfbid02tjZ3Lvds4heguGvFQdYrYPn2QapewxtANyBBWZ7KuCLR8FH7z1EQo3rAp825MD7zl",
           timeISO: "2026-11-30T20:00:00+07:00",
           headline: "[ĐKQTKD - TIN TỐT VIỆC TỐT] Ông Nguyễn Hồng Dân - Người lặng lẽ vá đường vì cộng đồng",
-          text: "[ĐKQTKD - TIN TỐT VIỆC TỐT] Ông Nguyễn Hồng Dân - Người lặng lẽ vá đường vì cộng đồng (nguồn: thanhnien.vn). Câu chuyện về người đàn ông lặng lẽ vá đường vì cộng đồng, lan tỏa việc tốt trong chuyên mục Tin tốt việc tốt của Đoàn khoa Quản trị Kinh doanh."
+          text: "[ĐKQTKD - TIN TỐT VIỆC TỐT]\n---------------------------------\nÔNG NGUYỄN HỒNG DÂN - NGƯỜI LẶNG LẼ VÁ ĐƯỜNG VÌ CỘNG ĐỒNG\nMột người không thể tự bước đi bằng phẳng lại âm thầm làm bằng phẳng con đường cho người khác. Đó là câu chuyện về ông Nguyễn Hồng Dân ngụ tại phường Trà Nóc, quận Bình Thủy thành phố Cần Thơ, người đàn ông bị liệt một bên chân từ nhỏ nhưng đã miệt mài vá từng ổ gà suốt hơn 10 năm qua.\nGiữa cuộc sống bộn bề, đôi khi những điều tử tế lại bắt đầu từ những hành động rất đỗi bình dị. Hình ảnh người đàn ông với chiếc mũ bảo hộ, cần mẫn bên những ổ gà trên đường đã khiến nhiều người không khỏi xúc động. Công việc tuy vất vả phải tiếp xúc với khói bụi và thời tiết khắc nghiệt, nhưng ông vẫn kiên trì thực hiện với mong muốn hạn chế những nguy hiểm có thể xảy ra cho người tham gia giao thông.\nÔng Nguyễn Hồng Dân đã được trao tặng nhiều bằng khen và giấy khen nhằm ghi nhận những đóng góp tích cực cho cộng đồng. Đặc biệt, ông được trao Giải thưởng KOVA hạng mục “Sống đẹp” năm 2018 và Bằng khen của Bộ trưởng Bộ Giao thông vận tải năm 2021. Đây là sự ghi nhận xứng đáng cho những việc làm ý nghĩa và tinh thần cống hiến vì xã hội của ông.\nQua câu chuyện ý nghĩa này, Đoàn khoa Quản trị Kinh doanh càng thêm trân trọng những giá trị tốt đẹp của lòng nhân ái, tinh thần trách nhiệm và sự sẻ chia. Mong rằng câu chuyện sẽ truyền cảm hứng để mỗi chúng ta biết quan tâm, sẻ chia và đóng góp nhiều hơn cho cộng đồng, dù chỉ từ những việc làm nhỏ nhất!\nNguồn: thanhnien.vn\n---------------------------------\n#ĐKQTKD #TTVT"
         },
         {
           id: "bee",
@@ -229,7 +254,7 @@
           postUrl: "https://www.facebook.com/beeclubhub.bankingenglishenthusiasts/posts/pfbid0SFJ6uDgM85nzeumTc2TMW5Ehbg4t9EKX5Skb5wkgzjd81Rqo1r91XE565AKC1Cmel",
           timeISO: "2026-11-30T19:51:00+07:00",
           headline: "[BEE CLUB - HTTT] CLC High Quality Open Badminton Tournament 2026",
-          text: "[BEE CLUB - HTTT] Giải cầu lông CLC High Quality Open Badminton Tournament 2026. Đăng ký từ 25/11 đến 05/12/2026; khai mạc 07h30 ngày 13/12/2026, chung kết 18h30 ngày 13/12/2026 tại sân An Bình 2."
+          text: "[BEE CLUB - HTTT ]\n--------------------\n[CLC - HIGH QUALITY OPEN BADMINTON TOURNAMENT 2026]\n-------------------------------\nHUBers ơi! Có bao giờ một buổi hẹn đánh cầu cùng bạn bè cứ kéo dài mãi, chỉ vì ai cũng muốn nán lại thêm một trận nữa không? Từ những pha cứu cầu bất ngờ, những màn phối hợp ăn ý cho đến tiếng cười giòn tan sau mỗi đường cầu khó, cầu lông luôn có cách khiến mỗi lần ra sân trở nên thật đặc biệt. Và nếu có cơ hội mang trọn tinh thần ấy bước vào một giải đấu thực thụ, bạn đã sẵn sàng thử sức chưa?\nTừ mong muốn tạo nên một sân chơi để các bạn sinh viên cùng giao lưu, thử sức và lan tỏa niềm yêu thích cầu lông, 𝐇𝐢𝐠𝐡 𝐐𝐮𝐚𝐥𝐢𝐭𝐲 𝐎𝐩𝐞𝐧 𝐁𝐚𝐝𝐦𝐢𝐧𝐭𝐨𝐧 𝐓𝐨𝐮𝐫𝐧𝐚𝐦𝐞𝐧𝐭 𝟐𝟎𝟐𝟔 chính thức khởi động, mở màn cho Chuỗi hoạt động thể thao sinh viên Chất lượng cao mở rộng năm học 2026 - 2027! Với ba nội dung thi đấu gồm đơn nam, đôi nam và đôi nam - nữ, giải đấu hứa hẹn mang đến những trận cầu sôi nổi cùng nhiều màn tranh tài hấp dẫn. Đây cũng là dịp để các bạn sinh viên thể hiện kỹ năng, phát huy tinh thần đồng đội và tận hưởng niềm vui khi được hết mình với bộ môn mình yêu thích.\nCác “lông thủ” ơi, hãy nhanh tay đăng ký tham gia ngay tại đường link bên dưới để có cơ hội thử sức tại giải đấu, gặp gỡ những người bạn cùng đam mê và rinh về những phần thưởng đầy giá trị nhé! Dù là thi đấu đơn hay sát cánh cùng đồng đội, hãy cùng góp mặt và tạo nên những dấu ấn thật đáng nhớ tại High Quality Open Badminton Tournament 2026 nào!\nLINK ĐĂNG KÝ THAM GIA: https://hostwebs.info/eyXtZB\n-------------------------------\nTHÔNG TIN CHI TIẾT:\nĐối tượng tham gia: Đoàn viên, Hội viên và Sinh viên Trường Đại học Ngân hàng TP. Hồ Chí Minh đáp ứng điều kiện theo điều lệ giải.\nThời gian tổ chức:\n- Thời gian đăng ký: Từ ngày 25/11/2026 đến ngày 05/12/2026 (dự kiến).\n- Thời gian khai mạc: 07h30, ngày 13/12/2026 (dự kiến).\n- Thời gian chung kết: 18h30, ngày 13/12/2026 (dự kiến).\nĐịa điểm: Sân cầu lông An Bình 2 (102 Bế Văn Đàn, An Bình, Dĩ An, Hồ Chí Minh).\n-------------------------------\nNỘI DUNG GIẢI ĐẤU:\nNội dung thi đấu:\n- Đơn nam, đôi nam, đôi nam - nữ.\n-------------------------------\nQUYỀN LỢI THAM GIA:\n- Sinh viên tham gia và hoàn thành các yêu cầu của chương trình sẽ được ghi nhận điểm phân loại Đoàn viên theo quy định.\n- Tất cả sinh viên tham gia thi đấu đều được cấp chứng nhận “Sinh viên khỏe” để xét chọn danh hiệu “Sinh viên 5 tốt” năm học 2026 - 2027.\n-------------------------------\nNỘI DUNG CHI TIẾT: https://hostwebs.info/QPyTSD\n-------------------------------\nTHÔNG TIN LIÊN HỆ:\nPhó BTC: Đào Kiến Quốc\nSĐT: 0877.757.909\nEmail: daokienquoc0407@gmail.com\n#CLC #HQSPORTSERIES #HQBADMINTON"
         },
         {
           id: "htttql",
@@ -238,7 +263,7 @@
           postUrl: "https://www.facebook.com/htttql.hub/posts/pfbid02bdpKXjXaP6279QjprRsQwBgWpsjvDNQz6WrkVkTgGxMFAiP54qRNVDyh8vvJmmQzl",
           timeISO: "2026-11-30T17:06:00+07:00",
           headline: "[HTTTQL] Ngày trở về - Khoa Hệ thống thông tin quản lý (28/11/2026)",
-          text: "[HTTTQL] Ngày trở về - Khoa Hệ thống thông tin quản lý, diễn ra ngày 28/11/2026: dịp cựu sinh viên Khoa HTTTQL trở về thăm trường, gặp lại thầy cô và bạn bè."
+          text: "[HTTTQL] NGÀY TRỞ VỀ - KHOA HỆ THỐNG THÔNG TIN QUẢN LÝ\n-----------------------------------------------------------------------\nHòa chung không khí kỷ niệm 50 năm Ngày thành lập Trường Đại học Ngân hàng TP. Hồ Chí Minh (1976–2026), ngày 28/11/2026, Khoa Hệ thống thông tin quản lý đã tổ chức chương trình “HUB 50 năm - MIS ngày trở về”.\nChương trình là dịp để các thế hệ cựu sinh viên trở về mái trường, gặp gỡ thầy cô, bạn bè, cùng ôn lại những kỷ niệm đẹp thời sinh viên và chia sẻ những trải nghiệm trên hành trình phát triển nghề nghiệp.\nNgày trở về không chỉ là dịp hội ngộ mà còn góp phần thắt chặt tình cảm, tăng cường sự gắn kết giữa các thế hệ sinh viên, giảng viên và cựu sinh viên, hướng đến xây dựng cộng đồng Khoa Hệ thống thông tin quản lý ngày càng vững mạnh và phát triển.\nĐây cũng là hoạt động ý nghĩa trong chuỗi sự kiện chào mừng kỷ niệm 50 năm thành lập Trường, tiếp nối truyền thống và lan tỏa niềm tự hào của các thế hệ sinh viên HUB."
         },
         {
           id: "luatkinhte",
@@ -253,10 +278,10 @@
           id: "ngoaingu",
           pageName: "Đoàn - Hội khoa Ngoại Ngữ - HUB",
           pageUrl: "https://www.facebook.com/DoanHoikhoaNgoaiNguHUB",
-          postUrl: "https://www.facebook.com/DoanHoikhoaNgoaiNguHUB/posts/pfbid02SYSWXpGoSj5mFVdefe5zom2Sg3MiHhnWwSEF3UUp1xiWZFHJytDG9bDK7er7wnppl",
-          timeISO: "2026-11-29T15:15:00+07:00",
-          headline: "💛 HẸN NHAU MỘT NGÀY TRỞ VỀ – GẶP LẠI NHỮNG NGƯỜI BẠN NĂM ẤY",
-          text: "💛 HẸN NHAU MỘT NGÀY TRỞ VỀ – GẶP LẠI NHỮNG NGƯỜI BẠN NĂM ẤY\n\nCó những ngày, ta chỉ muốn quay lại một lần…\nQuay lại giảng đường, quay lại góc sân quen, quay lại những buổi chiều đầy nắng và tiếng cười của thời sinh viên.\n\n\"Ngày trở về 2026\" – ngày mà những cựu sinh viên Khoa Ngoại ngữ trở lại mái nhà HUB, trở lại với thầy cô, bạn bè và những ký ức chẳng thể nào quên.\n\n📍 Hội trường HUB, 56 Hoàng Diệu 2, Thủ Đức\n🗓 Sáng Chủ nhật, 30/11/2025\n\n— — — — — — — — — — — — — — —\n\nHẹn nhau một ngày trở về… để thấy rằng dù thời gian có trôi, Ngoại ngữ vẫn mãi là một phần thanh xuân của chúng ta.\n\n💌 Mời xem video để cùng sống lại những khoảnh khắc đáng nhớ tại \"Ngày trở về 2026\" nhé!\n\n#HUB #KhoangoainguHUB #Ngaytrove2026"
+          postUrl: "https://www.facebook.com/reel/2576253726192533",
+          timeISO: "2026-11-25T18:24:00+07:00",
+          headline: "HẸN NHAU MỘT NGÀY TRỞ VỀ – GẶP LẠI NHỮNG NGƯỜI BẠN NĂM ẤY",
+          text: "💛 HẸN NHAU MỘT NGÀY TRỞ VỀ – GẶP LẠI NHỮNG NGƯỜI BẠN NĂM ẤY\n🎶 “As we go on, we remember\nAll the times we had together\nAnd as our lives change, come whatever\nWe will still be friends forever”\n— Graduation (Friends Forever) – Vitamin C\nBạn có còn nhớ những người bạn đã cùng mình trải qua những năm tháng thanh xuân tại HUB?\nNhững ngày cùng nhau chạy deadline, những buổi học nhóm, những lần rủ nhau đi ăn sau giờ học, hay đơn giản là những câu chuyện không đầu không cuối mà mỗi khi nhớ lại, chúng ta vẫn bất giác mỉm cười.\n🌿 Ngày ấy, chúng ta từng mong mình sớm trưởng thành để bước ra thế giới rộng lớn. Giờ đây, khi mỗi người đã có một công việc, một cuộc sống và một hành trình riêng, đôi khi điều ta mong muốn lại chỉ là được ngồi bên nhau, ôn lại những kỷ niệm năm ấy.\n💬 Đã bao lâu rồi bạn chưa gặp lại những người bạn năm ấy? Bạn có nhớ mình từng hẹn nhau điều gì vào ngày tốt nghiệp không?\n✨ “NGÀY TRỞ VỀ 2026” đang đến gần!\nNếu bạn vẫn đang chờ một dịp để gặp lại những người bạn cũ, thì đây chính là lời hẹn dành cho bạn!\n📍 THÔNG TIN CHƯƠNG TRÌNH\n🗓 Thời gian: 7:30 sáng, Chủ nhật, ngày 06/12/2026\n🏫 Địa điểm: Giảng đường C – Trường Đại học Ngân hàng TP. Hồ Chí Minh, cơ sở Thủ Đức.\nP.S. Tag những người bạn năm ấy và gửi cho nhau một lời hẹn: “Ngày 6/12 này, mình cùng về HUB nhé!”\n#NgayTroVe2026 #KyNiemThanhXuan #HenNhauNgayTroVe #TinhBan #HUB #KhoaNgoaiNgu"
         },
         {
           id: "khoangoaingu",
@@ -265,7 +290,7 @@
           postUrl: "https://www.facebook.com/reel/1487648626669921",
           timeISO: "2026-11-29T11:14:00+07:00",
           headline: "NGÀY TRỞ VỀ – TIẾP NỐI NHỮNG CÂU CHUYỆN THANH XUÂN",
-          text: "NGÀY TRỞ VỀ – TIẾP NỐI NHỮNG CÂU CHUYỆN THANH XUÂN\n\nReel “Ngày Trở Về: Chia Sẻ Của Cựu Sinh Viên K34 Khoa Ngoại Ngữ HUB” (7:03) — chia sẻ từ chị Ngô Thiên Ân, cựu sinh viên khóa K34 Khoa Ngoại Ngữ, hướng tới ngày hội ngộ lúc 07:30 Chủ Nhật 06/12/2026.\n\nKHOA NGOẠI NGỮ: 20 NĂM – MỘT HÀNH TRÌNH, VẠN DẤU ẤN.\n\nTrang Khoa Ngoại Ngữ - Trường Đại học Ngân Hàng TP. HCM (1,5K người theo dõi) — trang mới được tìm thấy qua bài chia sẻ của Đoàn Hội Khoa Ngoại Ngữ và đã được nhấn Theo dõi."
+          text: "NGÀY TRỞ VỀ – TIẾP NỐI NHỮNG CÂU CHUYỆN THANH XUÂN\n\nReel “Ngày Trở Về: Chia Sẻ Của Cựu Sinh Viên K34 Khoa Ngoại Ngữ HUB” (7:03) — chia sẻ từ chị Ngô Thiên Ân, cựu sinh viên khóa K34 Khoa Ngoại Ngữ, hướng tới ngày hội ngộ lúc 07:30 Chủ Nhật 06/12/2026.\n\nKHOA NGOẠI NGỮ: 20 NĂM – MỘT HÀNH TRÌNH, VẠN DẤU ẤN."
         },
         {
           id: "vobu",
@@ -291,8 +316,8 @@
           pageUrl: "https://www.facebook.com/CLBIBC",
           postUrl: "https://www.facebook.com/CLBIBC/posts/pfbid0PL8SwHbT5Q6Vp5iKWDWrSNhr7vh2ei67xzvEU66auwvxropWSNFB8vu2XP85b4XBl",
           timeISO: "2026-11-27T20:00:00+07:00",
-          headline: "[IBC - HTTT] KIS Content Creator Contest 2025",
-          text: "[IBC - HTTT] KIS Content Creator Contest 2025. Vòng 1: 01/09-30/09/2025; Vòng 2: 01/10-15/10/2025; Chung kết: 21/10/2025. Giải Nhất trị giá 30.000.000 VNĐ."
+          headline: "[IBC - HTTT] KIS Content Challenge Mùa 2 – Chính thức trở lại!",
+          text: "[IBC - HTTT]\n🚀 KIS CONTENT CHALLENGE MÙA 2 – CHÍNH THỨC TRỞ LẠI!\nĐam mê sáng tạo, yêu thích TikTok và muốn tích lũy kinh nghiệm thực chiến? Thử sức ngay với cuộc thi sáng tạo nội dung tài chính dành cho sinh viên do Chứng khoán KIS Việt Nam tổ chức!\nTham gia cuộc thi, bạn nhận được gì?\n🏆 Tổng giải thưởng và hỗ trợ lên đến 56 triệu đồng.\n📚 Được đào tạo kiến thức tài chính – chứng khoán và kỹ năng sáng tạo nội dung.\n🎬 Trải nghiệm 6 tuần thực chiến trên TikTok.\n🎓 Nhận giấy chứng nhận và xây dựng portfolio cá nhân.\n💼 Mở rộng cơ hội nghề nghiệp cùng KIS.\nTHÔNG TIN ĐĂNG KÝ\n📌 Đối tượng: Sinh viên từ năm 2 tại các trường đại học TP.HCM.\n👥 Hình thức: Cá nhân hoặc đội 03 thành viên.\n📅 Thời gian đăng ký từ: 25/11/2026.\n🔥 Rủ ngay hội bạn cùng bật chất sáng tạo, tích lũy kinh nghiệm và chinh phục giải thưởng!\n👉 Đăng ký ngay: https://forms.gle/t6jbFbyyLrv8RPU99\n📖 Thông tin và thể lệ chi tiết: https://www.kisvn.vn/kis-content-challenge-mua-2-chinh... (Facebook hiển thị rút gọn link này)\n#KISVietnam\n#KISContentChallenge2\n#iKIS\n#ChungKhoan\n#SinhVien\n#ContentCreator"
         },
         {
           id: "spy",
@@ -301,7 +326,7 @@
           postUrl: "https://www.facebook.com/spyclubhub/posts/pfbid02w19jd96HkbjRST9eVdt43nizooNsxDQkYPWSLFrrvNwbxZmTKAWtVADV6n5dUQFTl",
           timeISO: "2026-11-26T19:00:00+07:00",
           headline: "[HTTT - SPY] Talkshow \"Co-Pilot Your Language\": Định hướng tương lai, lái trục ngoại ngữ",
-          text: "[HTTT - SPY] Talkshow \"Co-Pilot Your Language\": Định hướng tương lai, lái trục ngoại ngữ — diễn ra 08h00-11h30 tại Hội trường lớn, 56 Hoàng Diệu 2. Diễn giả: Thạc sĩ Nguyễn Văn Bình, Thạc sĩ Vũ Thị Hằng Nga, Thạc sĩ Nguyễn Mạnh Cường."
+          text: "[HTTT - SPY ]\n[ĐKQTKD - TALKSHOW “CO-PILOT YOUR LANGUAGE”: ĐỊNH HƯỚNG TƯƠNG LAI, LÁI TRỤC NGOẠI NGỮ]\n---------------------------------------\nThông tin chi tiết: https://tinyurl.vn/lIIL\nThông tin bài phát động: https://tinyurl.com/2dv7rrah\n---------------------------------------\nCHÍNH THỨC PHÁT ĐỘNG TALKSHOW “CO-PILOT YOUR LANGUAGE”: ĐỊNH HƯỚNG TƯƠNG LAI, LÁI TRỤC NGOẠI NGỮ\nBạn đang loay hoay tìm cách chinh phục tiếng Anh giữa vô vàn tài liệu và công cụ học tập? Bạn muốn biết cách tận dụng AI thông minh để bứt phá ngoại ngữ nhưng vẫn giữ vững tư duy chủ động?\nNhằm khơi dậy động lực học ngoại ngữ và tạo không gian giao lưu cởi mở cho sinh viên, Đoàn khoa Quản trị Kinh doanh đã mang đến Talkshow “Co-Pilot Your Language - Định hướng tương lai, Lái trục Ngoại ngữ”.\nVới thông điệp xuyên suốt “AI là Động cơ - Linearthinking là Vô lăng”, buổi trò chuyện hứa hẹn mở ra một diễn đàn năng động, giúp bạn định vị lại cách học ngoại ngữ hiệu quả trong thời đại số.\nĐừng để hành trình chinh phục ngoại ngữ trở thành chuyến bay mất phương hướng. Hãy sẵn sàng bước vào buồng lái, khởi động tư duy và bứt phá ngoại ngữ cùng nhau ngay hôm nay!\n---------------------------------------\nTHÔNG TIN CHI TIẾT\nĐối tượng tham gia: Toàn thể sinh viên Trường Đại học Ngân hàng TP.HCM.\nThời gian diễn ra: 13h30, ngày 29/11/2026.\nĐịa điểm: Hội trường tầng 10, Giảng đường B2, Trường Đại học Ngân hàng TP. HCM Cơ sở Thủ Đức (56 Hoàng Diệu 2, P. Thủ Đức, TP.HCM).\n---------------------------------------\nQUYỀN LỢI THAM GIA\nKhám phá vai trò của ngoại ngữ trong thời đại số và cách kết hợp trí tuệ nhân tạo (AI) cùng tư duy Linearthinking vào việc học tiếng Anh.\nTiếp cận các công cụ hỗ trợ học tập hiện đại và vận dụng kiến thức.\nGặp gỡ, lắng nghe chia sẻ từ diễn giả và trao đổi thắc mắc trực tiếp để tìm ra phương pháp học hiệu quả.\nTham gia là có quà: Ghi nhận điểm phân loại Đoàn viên cùng những phần quà hấp dẫn từ chương trình.\n---------------------------------------\nMỌI THẮC MẮC XIN VUI LÒNG LIÊN HỆ\nFanpage: Đoàn khoa Quản trị Kinh doanh - Trường Đại học Ngân hàng TP.HCM.\nEmail: doan.qtkd@hub.edu.vn.\nHotline: 0367227206 (Trưởng BTC - Nguyễn Ngọc Doanh).\n---------------------------------------\n#DKQTKD #TALKSHOW\n#ĐINHHUONGTUONGLAI #LAITRUCNGOAINGU"
         },
         {
           id: "bongchuyen",
@@ -337,71 +362,17 @@
           postUrl: "https://www.facebook.com/kytucxahub/posts/pfbid0PYUDCBsyz7GCAthKXzrgLoep68fJerdkcxUQmamAv1N2iVAW8QrCdHp3XWqpf7JYl",
           timeISO: "2024-01-28T16:00:00+07:00",
           headline: "Phát động Liên hoan Xuân Ký túc xá HUB - Đêm hội vui Tết Giáp Thìn 2024",
-          text: "Phát động Liên hoan Xuân Ký túc xá HUB - Đêm hội vui Tết Giáp Thìn 2024, diễn ra ngày 01/02/2024. Đây là bài đăng mới nhất của trang; trang dường như đã ngừng đăng từ đầu năm 2024."
+          text: "PHÁT ĐỘNG LIÊN HOAN XUÂN KÝ TÚC XÁ HUB - ĐÊM HỘI VUI TẾT GIÁP THÌN 2024\nNôn nao đêm hội chào Xuân\nĐón Tết Giáp Thìn hàng ngàn niềm vui\nTrong không khí nô nức chào đón Tết đến Xuân về len lỏi khắp phố phường, Trung tâm Hỗ trợ sinh viên trường Đại học Ngân hàng Thành phố Hồ Chí Minh cùng với sự hỗ trợ từ Đoàn Thanh niên - Hội Sinh viên trường tổ chức đêm hội Vui Tết Giáp Thìn 2024 với mong muốn các bạn sinh viên có thể cùng hòa mình vào bầu không khí đượm nồng hương xuân và ghi dấu kỷ niệm những ngày cuối năm 2023 đầy ý nghĩa.\nCác HUBers ơi! Các bạn đã sẵn sàng cháy hết mình với Đêm hội vui Tết Giáp Thìn 2024 cùng chúng tớ chưa nào!!!\nCòn chần chờ chi mà không tham gia với chúng tớ!!\n--------------------\nTHÔNG TIN CHI TIẾT CHƯƠNG TRÌNH\nĐối tượng: Sinh viên ở Ký túc xá trường Đại học Ngân hàng TP.HCM.\nThời gian: 18h00 ngày 29/01/2024.\nĐịa điểm: Hội trường lớn (cơ sở 56 Hoàng Diệu 2, phường Linh Chiểu, TP. Thủ Đức).\nNội dung chi tiết\n- Check in và nhận 250 bao lì xì cho các bạn đến sớm nhất.\n- Ban Giám hiệu, Giám đốc trung tâm chúc tết sinh viên.\n- Các tiết mục văn nghệ do các bạn sinh viên nội trú biểu diễn.\n- Minigame trúng nhiều phần quà hấp dẫn, mang thương hiệu HUB.\n- Liên hoan: bánh kẹo, trái cây trong hội trường.\nQuyền lợi tham gia:\nSinh viên tham gia được ghi nhận điểm phân loại Đoàn viên.\nNhận được nhiều phần quà hấp dẫn từ Ban Tổ chức.\nNguồn: Hội Sinh viên trường Đại học Ngân hàng TP.HCM\n------------------------\n#HSVHUB\n#KTXHUB"
         }
       ];
 
       var SECTIONS = [
-        {
-          key: "muc1",
-          name: "Mục I",
-          desc: "Chấp hành pháp luật, nội quy, quy chế tại Trường · 0–25 điểm",
-          posts: []
-        },
-        {
-          key: "muc2",
-          name: "Mục II",
-          desc: "Học tập, thi học thuật, hội thảo, nghiên cứu khoa học · 0–20 điểm",
-          posts: [
-            { id: "spy", note: "Mục II · Tham dự chuyên đề +4" },
-            { id: "luatkinhte", note: "Mục II · Tham gia +5 / tham dự +4" },
-            { id: "ibc", note: "Mục II · Cuộc thi học thuật, cấp tỉnh trở lên +10" },
-            { id: "nganhang", note: "Mục II · Cuộc thi học thuật: cấp Khoa +4 / cấp Trường +5" }
-          ]
-        },
-        {
-          key: "muc3",
-          name: "Mục III",
-          desc: "Chính trị – xã hội, văn hóa, văn nghệ, thể thao · 0–20 điểm",
-          posts: [
-            { id: "missmister", note: "Mục III · Tham gia +5 / cổ vũ +4" },
-            { id: "saigonisb", note: "Mục III · Tham gia +5 / cổ vũ +4" },
-            { id: "guitar", note: "Mục III · Tham gia +5 / cổ vũ +4" },
-            { id: "bee", note: "Mục III · Tham gia trực tiếp +5" },
-            { id: "htttql", note: "Mục III · Tham gia +5" },
-            { id: "ngoaingu", note: "Mục III · Tham gia +5" },
-            { id: "khoangoaingu", note: "Mục III · Tham gia +5" },
-            { id: "ktkt", note: "Mục III · Tham gia +5 / cổ vũ +4" },
-            { id: "bongchuyen", note: "Mục III · Tham gia +5 / cổ vũ +4" },
-            { id: "kytucxa", note: "Mục III · Tham gia +5" }
-          ]
-        },
-        {
-          key: "muc4",
-          name: "Mục IV",
-          desc: "Trách nhiệm công dân trong quan hệ cộng đồng · 0–15 điểm",
-          posts: [
-            { id: "tuoitre", note: "Mục IV · Mùa hè xanh: toàn chiến dịch +10 / 01 buổi +4" }
-          ]
-        },
-        {
-          key: "muc5",
-          name: "Mục V",
-          desc: "Cán bộ lớp, Đoàn, Hội, CLB và thành tích · 0–20 điểm",
-          posts: [
-            { id: "vobu", note: "Mục V · Cộng tác viên +5" }
-          ]
-        },
-        {
-          key: "canxacdinh",
-          name: "Cần bạn xác định",
-          desc: "Bài chưa chắc chắn thuộc mục nào",
-          posts: [
-            { id: "tuyensinh", note: "Chưa rõ có tính là hoạt động thuộc mục điểm nào" },
-            { id: "phaply", note: "Chưa rõ là tham dự chuyên đề (Mục II) hay chỉ là bài học đăng trên trang" },
-            { id: "ktqt", note: "Chưa rõ là chuyên đề học thuật (Mục II) hay hoạt động văn hóa (Mục III)" }
-          ]
-        }
+        { key: "muc1", name: "Mục I", posts: [] },
+        { key: "muc2", name: "Mục II", posts: ["nganhang", "ibc"] },
+        { key: "muc3", name: "Mục III", posts: ["bee", "ktkt", "saigonisb"] },
+        { key: "muc4", name: "Mục IV", posts: [] },
+        { key: "muc5", name: "Mục V", posts: [] },
+        { key: "canxacdinh", name: "Cần bạn xác định", posts: [] }
       ];
 
       var byId = {};
@@ -412,33 +383,42 @@
                 .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
       }
 
-      function isLong(text) {
-        return text.length > 340 || text.split("\n").length > 6;
+      function bodyHTML(p, uid) {
+        return '<p class="body-text clamp" id="body-' + uid + '">' + esc(p.text) + "</p>" +
+          '<button type="button" class="toggle" data-toggle="' + uid + '" aria-expanded="false" aria-controls="body-' + uid + '" hidden>Xem thêm</button>';
       }
 
-      function bodyHTML(p, uid) {
-        var long = isLong(p.text);
-        var html = '<p class="body-text' + (long ? " clamp" : "") + '" id="body-' + uid + '">' + esc(p.text) + "</p>";
-        if (long) {
-          html += '<button type="button" class="toggle" data-toggle="' + uid + '" aria-expanded="false" aria-controls="body-' + uid + '">Xem thêm</button>';
-        }
-        return html;
+      /* Bài nào nội dung thật không quá 4 dòng thì bỏ thu gọn và ẩn nút Xem thêm */
+      function fitClamps(scope) {
+        var bodies = scope.querySelectorAll(".body-text");
+        bodies.forEach(function (el) {
+          if (el.offsetParent === null) return;
+          var uid = el.id.replace("body-", "");
+          var btn = scope.querySelector('[data-toggle="' + uid + '"]');
+          if (!btn || btn.getAttribute("aria-expanded") === "true") return;
+          el.classList.add("clamp");
+          if (el.scrollHeight > el.clientHeight + 2) {
+            btn.hidden = false;
+          } else {
+            el.classList.remove("clamp");
+            btn.hidden = true;
+          }
+        });
       }
 
       function newsPostHTML(p) {
         return '<article class="post">' +
           '<div class="page-name"><a href="' + p.pageUrl + '" target="_blank" rel="noopener noreferrer">' + esc(p.pageName) + "</a></div>" +
           bodyHTML(p, "news-" + p.id) +
-          '<p class="to-post"><a href="' + p.postUrl + '" target="_blank" rel="noopener noreferrer">đến bài đăng</a></p>' +
+          '<p class="to-post"><a href="' + p.postUrl + '" target="_blank" rel="noopener noreferrer">Đến bài đăng</a></p>' +
         "</article>";
       }
 
-      function sectionPostHTML(p, note) {
+      function sectionPostHTML(p) {
         return '<article class="post">' +
           '<h3 class="post-title">' + esc(p.headline) + "</h3>" +
-          '<p class="rule-note">' + esc(note) + "</p>" +
           bodyHTML(p, "drl-" + p.id) +
-          '<p class="to-post"><a href="' + p.pageUrl + '" target="_blank" rel="noopener noreferrer">' + esc(p.pageName) + '</a> · <a href="' + p.postUrl + '" target="_blank" rel="noopener noreferrer">đến bài đăng</a></p>' +
+          '<p class="to-post"><a href="' + p.pageUrl + '" target="_blank" rel="noopener noreferrer">' + esc(p.pageName) + '</a> · <a href="' + p.postUrl + '" target="_blank" rel="noopener noreferrer">Đến bài đăng</a></p>' +
         "</article>";
       }
 
@@ -446,15 +426,16 @@
       var sorted = POSTS.slice().sort(function (a, b) {
         return new Date(b.timeISO) - new Date(a.timeISO);
       });
-      document.getElementById("view-news").innerHTML = sorted.map(newsPostHTML).join("");
+      var viewNewsEl = document.getElementById("view-news");
+      viewNewsEl.innerHTML = sorted.map(newsPostHTML).join("");
+      fitClamps(viewNewsEl);
 
       /* ---- Render: danh sách mục ĐRL ---- */
       var drlList = document.getElementById("drl-list");
       drlList.innerHTML = SECTIONS.map(function (s) {
         var count = s.posts.length ? s.posts.length + " bài" : "0 bài";
         return '<button type="button" class="section-row" data-section="' + s.key + '">' +
-          '<span class="section-main"><span class="section-name">' + esc(s.name) + '</span>' +
-          '<span class="section-desc">' + esc(s.desc) + '</span></span>' +
+          '<span class="section-main"><span class="section-name">' + esc(s.name) + '</span></span>' +
           '<span class="section-count">' + count + "</span>" +
         "</button>";
       }).join("");
@@ -466,18 +447,18 @@
         SECTIONS.forEach(function (x) { if (x.key === key) s = x; });
         if (!s) return;
         var html = '<button type="button" class="back" id="backBtn">← Tất cả các mục</button>' +
-          '<h2 class="section-head">' + esc(s.name) + "</h2>" +
-          '<p class="section-sub">' + esc(s.desc) + "</p>";
+          '<h2 class="section-head">' + esc(s.name) + "</h2>";
         if (!s.posts.length) {
           html += '<div class="none-note">Chưa có bài nào thuộc mục này.</div>';
         } else {
-          var items = s.posts.map(function (entry) { return { post: byId[entry.id], note: entry.note }; });
-          items.sort(function (a, b) { return new Date(b.post.timeISO) - new Date(a.post.timeISO); });
-          html += items.map(function (it) { return sectionPostHTML(it.post, it.note); }).join("");
+          var items = s.posts.map(function (id) { return byId[id]; });
+          items.sort(function (a, b) { return new Date(b.timeISO) - new Date(a.timeISO); });
+          html += items.map(sectionPostHTML).join("");
         }
         drlDetail.innerHTML = html;
         drlList.hidden = true;
         drlDetail.hidden = false;
+        fitClamps(drlDetail);
         document.getElementById("backBtn").addEventListener("click", function () {
           drlDetail.hidden = true;
           drlList.hidden = false;
@@ -502,10 +483,19 @@
         tabDrl.setAttribute("aria-selected", news ? "false" : "true");
         viewNews.hidden = !news;
         viewDrl.hidden = news;
+        fitClamps(news ? viewNews : viewDrl);
         window.scrollTo(0, 0);
       }
       tabNews.addEventListener("click", function () { showTab("news"); });
       tabDrl.addEventListener("click", function () { showTab("drl"); });
+
+      var resizeTimer = null;
+      window.addEventListener("resize", function () {
+        if (resizeTimer) clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+          fitClamps(viewNews.hidden ? viewDrl : viewNews);
+        }, 150);
+      });
 
       /* ---- Xem thêm / Thu gọn ---- */
       document.addEventListener("click", function (e) {
