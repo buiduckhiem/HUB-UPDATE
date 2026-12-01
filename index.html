@@ -184,11 +184,11 @@
 
       <div class="snapshot" role="status">
         <span class="dot" aria-hidden="true"></span>
-        <span>Dữ liệu lấy lúc <strong>07:00, thứ Ba 01/12/2026</strong></span>
+        <span>Dữ liệu lấy lúc <strong>08:26, thứ Ba 01/12/2026</strong></span>
         <span class="sep" aria-hidden="true">·</span>
-        <span><strong>2</strong> trang</span>
+        <span><strong>3</strong> trang</span>
         <span class="sep" aria-hidden="true">·</span>
-        <span><strong>2</strong> bài mới nhất</span>
+        <span><strong>3</strong> bài mới nhất</span>
       </div>
 
       <section class="controls" aria-label="Lọc và sắp xếp">
@@ -217,7 +217,7 @@
     </main>
 
     <script>
-      var FETCHED_AT = new Date("2026-12-01T07:00:00+07:00");
+      var FETCHED_AT = new Date("2026-12-01T08:26:00+07:00");
 
       var POSTS = [
         {
@@ -264,6 +264,27 @@
           likesDetail: "",
           comments: 53,
           shares: 3
+        },
+        {
+          id: "ngoaingu",
+          pageName: "Đoàn - Hội khoa Ngoại Ngữ - HUB",
+          pageShort: "Đoàn Hội Khoa Ngoại Ngữ",
+          initials: "NN",
+          color: "#2b8a3e",
+          pageUrl: "https://www.facebook.com/DoanHoikhoaNgoaiNguHUB",
+          postUrl: "https://www.facebook.com/DoanHoikhoaNgoaiNguHUB/posts/pfbid02SYSWXpGoSj5mFVdefe5zom2Sg3MiHhnWwSEF3UUp1xiWZFHJytDG9bDK7er7wnppl",
+          timeISO: "2026-11-29T15:15:00+07:00",
+          timeLabel: "Chủ Nhật, 29/11/2026 · 15:15",
+          headline: "💛 HẸN NHAU MỘT NGÀY TRỞ VỀ – GẶP LẠI NHỮNG NGƯỜI BẠN NĂM ẤY",
+          text: "💛 HẸN NHAU MỘT NGÀY TRỞ VỀ – GẶP LẠI NHỮNG NGƯỜI BẠN NĂM ẤY\n\nCó những ngày, ta chỉ muốn quay lại một lần…\nQuay lại giảng đường, quay lại góc sân quen, quay lại những buổi chiều đầy nắng và tiếng cười của thời sinh viên.\n\n\"Ngày trở về 2026\" – ngày mà những cựu sinh viên Khoa Ngoại ngữ trở lại mái nhà HUB, trở lại với thầy cô, bạn bè và những ký ức chẳng thể nào quên.\n\n📍 Hội trường HUB, 56 Hoàng Diệu 2, Thủ Đức\n🗓 Sáng Chủ nhật, 30/11/2025\n\n— — — — — — — — — — — — — — —\n\nHẹn nhau một ngày trở về… để thấy rằng dù thời gian có trôi, Ngoại ngữ vẫn mãi là một phần thanh xuân của chúng ta.\n\n💌 Mời xem video để cùng sống lại những khoảnh khắc đáng nhớ tại \"Ngày trở về 2026\" nhé!\n\n#HUB #KhoangoainguHUB #Ngaytrove2026",
+          media: "1 video về “Ngày trở về 2026” (không có ảnh tĩnh riêng)",
+          mediaType: "video",
+          sharedNote: "Bài chia sẻ lại bài của Khoa Ngoại Ngữ - Trường Đại học Ngân hàng TP. Hồ Chí Minh, đăng Thứ Tư, 26/11/2026 · 09:24",
+          links: [],
+          likes: 1,
+          likesDetail: "",
+          comments: null,
+          shares: null
         }
       ];
 
@@ -298,6 +319,9 @@
       function imageIcon() {
         return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>';
       }
+      function videoIcon() {
+        return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>';
+      }
       function extIcon() {
         return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>';
       }
@@ -311,6 +335,9 @@
               return '<a class="btn btn-ghost btn-sm" href="' + l.href + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + "</a>";
             }).join("") + "</div>";
         }
+        var commentsStat = p.comments === null
+          ? '<span class="stat">' + commentIcon() + '<span class="muted">Bình luận: không hiển thị</span></span>'
+          : '<span class="stat">' + commentIcon() + "<b>" + p.comments + "</b> bình luận</span>";
         var sharesStat = p.shares === null
           ? '<span class="stat">' + shareIcon() + '<span class="muted">Chia sẻ: không hiển thị</span></span>'
           : '<span class="stat">' + shareIcon() + "<b>" + p.shares + "</b> chia sẻ</span>";
@@ -326,11 +353,12 @@
           '<h2 class="headline">' + esc(p.headline) + "</h2>" +
           '<p class="body-text clamp" id="body-' + p.id + '">' + esc(p.text) + "</p>" +
           '<button type="button" class="toggle" data-toggle="' + p.id + '" aria-expanded="false" aria-controls="body-' + p.id + '">Xem thêm</button>' +
-          (p.media ? '<div><span class="media-note">' + imageIcon() + esc(p.media) + "</span></div>" : "") +
+          (p.media ? '<div><span class="media-note">' + (p.mediaType === "video" ? videoIcon() : imageIcon()) + esc(p.media) + "</span></div>" : "") +
+          (p.sharedNote ? '<div><span class="media-note">' + shareIcon() + esc(p.sharedNote) + "</span></div>" : "") +
           linksRow +
           '<div class="stats">' +
             '<span class="stat">' + heartIcon() + "<b>" + p.likes + "</b> lượt thích / cảm xúc" + likesNote + "</span>" +
-            '<span class="stat">' + commentIcon() + "<b>" + p.comments + "</b> bình luận</span>" +
+            commentsStat +
             sharesStat +
           "</div>" +
           '<div class="actions">' +
@@ -369,7 +397,7 @@
         });
         list.sort(function (a, b) {
           if (state.sort === "likes") return b.likes - a.likes;
-          if (state.sort === "comments") return b.comments - a.comments;
+          if (state.sort === "comments") return (b.comments || 0) - (a.comments || 0);
           return new Date(b.timeISO) - new Date(a.timeISO);
         });
         if (!list.length) {
