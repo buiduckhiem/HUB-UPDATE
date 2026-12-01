@@ -6,39 +6,26 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>Bài Mới Nhất Facebook</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <style>
       :root {
-        --bg: #eef1f4;
-        --surface: #ffffff;
-        --surface-2: #f5f7f9;
-        --ink: #17222e;
-        --ink-2: #48586a;
-        --ink-3: #75859a;
-        --line: #dde4eb;
-        --accent: #0f5cad;
-        --accent-ink: #ffffff;
-        --accent-soft: #e3eefb;
-        --chip-bg: #e8edf2;
-        --shadow: 0 1px 2px rgba(16, 34, 54, .06), 0 10px 28px -18px rgba(16, 34, 54, .28);
+        --bg: #ffffff;
+        --ink: #1a1a1a;
+        --ink-2: #555f6a;
+        --ink-3: #8a939e;
+        --line: #e6e8ea;
+        --link: #1a56a8;
+        --hover: #f6f7f8;
         color-scheme: light;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #0d1218;
-          --surface: #161e27;
-          --surface-2: #1c2632;
-          --ink: #e8eef4;
-          --ink-2: #a9b8c7;
-          --ink-3: #7d8fa3;
-          --line: #283544;
-          --accent: #5ea3e8;
-          --accent-ink: #0b1521;
-          --accent-soft: #1d3249;
-          --chip-bg: #22303f;
-          --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 10px 28px -18px rgba(0, 0, 0, .6);
+          --bg: #14161a;
+          --ink: #e8eaec;
+          --ink-2: #a7adb6;
+          --ink-3: #767e88;
+          --line: #2b2f36;
+          --link: #7aa7e0;
+          --hover: #1c1f24;
           color-scheme: dark;
         }
       }
@@ -48,760 +35,495 @@
         margin: 0;
         background: var(--bg);
         color: var(--ink);
-        font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
         font-size: 16px;
-        line-height: 1.55;
+        line-height: 1.65;
       }
-      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
-      a { color: var(--accent); }
+      a { color: var(--link); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      button { font: inherit; }
 
-      .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 56px; }
+      .wrap { max-width: 680px; margin: 0 auto; padding: 28px 20px 64px; }
 
       /* ---- Header ---- */
-      .lede { margin: 6px 0 4px; font-size: 1.55rem; line-height: 1.25; font-weight: 800; letter-spacing: -.01em; }
-      .sub { margin: 0; color: var(--ink-2); font-size: .95rem; max-width: 60ch; }
-      .snapshot {
-        display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-        margin: 16px 0 0; padding: 10px 14px;
-        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
-        font-size: .875rem; color: var(--ink-2);
-      }
-      .snapshot .dot { width: 8px; height: 8px; border-radius: 50%; background: #2f9e5f; flex: none; }
-      .snapshot strong { color: var(--ink); font-weight: 600; }
-      .snapshot .sep { color: var(--ink-3); }
+      .updated { margin: 0; color: var(--ink-3); font-size: .875rem; }
 
-      /* ---- Controls ---- */
-      .controls { margin-top: 22px; }
-      .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-      .chip {
-        appearance: none; border: 1px solid var(--line); background: var(--chip-bg);
-        color: var(--ink); border-radius: 999px; padding: 6px 14px;
-        font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer;
-        display: inline-flex; align-items: center; gap: 7px; min-height: 2.25rem;
+      /* ---- Tabs ---- */
+      .tabs {
+        display: flex; gap: 28px; margin-top: 14px;
+        border-bottom: 1px solid var(--line);
       }
-      .chip .cdot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
-      .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-      .chip:focus-visible, .btn:focus-visible, .toggle:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-      .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-      .search { flex: 1 1 220px; position: relative; }
-      .search input {
-        width: 100%; font: inherit; font-size: .95rem; color: var(--ink);
-        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
-        padding: 8px 12px 8px 38px; min-height: 2.5rem;
+      .tab {
+        appearance: none; border: 0; background: none; cursor: pointer;
+        padding: 10px 2px; margin-bottom: -1px;
+        color: var(--ink-2); font-size: 1rem; font-weight: 500;
+        border-bottom: 2px solid transparent;
       }
-      .search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--ink-3); pointer-events: none; }
-      .sortbox { display: flex; align-items: center; gap: 8px; font-size: .9rem; color: var(--ink-2); }
-      .sortbox select {
-        font: inherit; font-size: .95rem; color: var(--ink);
-        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
-        padding: 8px 10px; min-height: 2.5rem; cursor: pointer;
+      .tab[aria-selected="true"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
+      .tab:focus-visible, .toggle:focus-visible, .back:focus-visible, .section-row:focus-visible, a:focus-visible {
+        outline: 2px solid var(--link); outline-offset: 2px;
       }
 
-      /* ---- Feed ---- */
-      .feed { display: grid; gap: 18px; margin-top: 20px; }
-      .card {
-        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-        box-shadow: var(--shadow); padding: 18px 18px 14px;
-      }
-      .card-head { display: flex; gap: 12px; align-items: flex-start; }
-      .avatar {
-        width: 46px; height: 46px; border-radius: 12px; flex: none;
-        display: grid; place-items: center; color: #fff;
-        font-weight: 800; font-size: .95rem; letter-spacing: .01em;
-      }
-      .who { min-width: 0; flex: 1; }
-      .who .name { font-weight: 700; font-size: 1rem; line-height: 1.3; }
-      .who .name a { color: var(--ink); text-decoration: none; }
-      .who .name a:hover { text-decoration: underline; }
-      .when { color: var(--ink-3); font-size: .85rem; margin-top: 2px; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
-      .badge {
-        font-size: .72rem; font-weight: 700; letter-spacing: .02em;
-        background: var(--accent-soft); color: var(--accent);
-        border-radius: 999px; padding: 2px 9px; white-space: nowrap;
-      }
-      .headline { font-weight: 700; font-size: 1.06rem; line-height: 1.45; margin: 14px 0 8px; }
+      /* ---- Posts ---- */
+      .post { padding: 26px 0; border-bottom: 1px solid var(--line); }
+      .post:first-child { padding-top: 8px; }
+      .page-name { font-weight: 600; font-size: .95rem; }
+      .page-name a { color: var(--ink); }
+      .post-title { font-size: 1.08rem; font-weight: 600; line-height: 1.45; margin: 0 0 4px; }
+      .rule-note { margin: 0 0 10px; color: var(--ink-2); font-size: .875rem; }
       .body-text {
         white-space: pre-wrap; overflow-wrap: anywhere;
-        font-size: .96rem; color: var(--ink); margin: 0;
+        margin: 8px 0 0; font-size: .97rem;
       }
-      .body-text a { overflow-wrap: anywhere; }
-      .clamp { max-height: 11.5em; overflow: hidden; position: relative; }
+      .clamp { max-height: 10.5em; overflow: hidden; position: relative; }
       .clamp::after {
-        content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3.2em;
-        background: linear-gradient(to bottom, transparent, var(--surface));
+        content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3em;
+        background: linear-gradient(to bottom, transparent, var(--bg));
       }
       .toggle {
-        appearance: none; border: 0; background: none; padding: 4px 2px; margin-top: 6px;
-        font: inherit; font-size: .92rem; font-weight: 700; color: var(--accent); cursor: pointer;
+        appearance: none; border: 0; background: none; cursor: pointer;
+        padding: 6px 0 0; color: var(--link); font-size: .92rem;
       }
-      .media-note {
-        display: inline-flex; align-items: center; gap: 7px; margin-top: 12px;
-        background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px;
-        padding: 6px 10px; font-size: .85rem; color: var(--ink-2);
-      }
-      .post-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
-      .post-links-label { font-size: .85rem; color: var(--ink-3); font-weight: 600; }
-      .btn-sm { padding: 5px 12px; font-size: .85rem; min-height: 2.25rem; border-radius: 8px; }
-      .stats {
-        display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 14px;
-        padding-top: 12px; border-top: 1px solid var(--line);
-        font-size: .9rem; color: var(--ink-2);
-      }
-      .stats .stat { display: inline-flex; align-items: center; gap: 6px; }
-      .stats b { color: var(--ink); font-weight: 700; }
-      .stats .muted { color: var(--ink-3); }
-      .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-      .btn {
-        display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
-        border-radius: 10px; padding: 8px 16px; font-weight: 700; font-size: .93rem;
-        min-height: 2.5rem;
-      }
-      .btn-primary { background: var(--accent); color: var(--accent-ink); }
-      .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+      .to-post { margin: 12px 0 0; font-size: .92rem; }
 
-      .empty {
-        background: var(--surface); border: 1px dashed var(--line); border-radius: 14px;
-        padding: 34px 20px; text-align: center; color: var(--ink-2);
+      /* ---- Section list (ĐRL) ---- */
+      .section-row {
+        display: flex; align-items: baseline; gap: 12px; width: 100%;
+        appearance: none; border: 0; background: none; cursor: pointer; text-align: left;
+        padding: 18px 4px; border-bottom: 1px solid var(--line); color: var(--ink);
       }
-      .empty strong { color: var(--ink); display: block; margin-bottom: 4px; }
+      .section-row:hover { background: var(--hover); }
+      .section-main { flex: 1; min-width: 0; }
+      .section-name { font-weight: 600; font-size: 1rem; display: block; }
+      .section-desc { color: var(--ink-2); font-size: .9rem; display: block; margin-top: 2px; }
+      .section-count { color: var(--ink-3); font-size: .9rem; white-space: nowrap; }
 
-      footer { margin-top: 30px; color: var(--ink-3); font-size: .85rem; line-height: 1.6; }
-      footer p { margin: 0 0 6px; }
+      .back {
+        appearance: none; border: 0; background: none; cursor: pointer;
+        padding: 6px 0; color: var(--link); font-size: .95rem;
+      }
+      .section-head { margin: 10px 0 2px; font-size: 1.2rem; font-weight: 600; }
+      .section-sub { margin: 0; color: var(--ink-2); font-size: .92rem; }
+      .none-note { padding: 26px 0; color: var(--ink-2); border-bottom: 1px solid var(--line); }
+
+      .foot-note { margin-top: 34px; color: var(--ink-3); font-size: .85rem; line-height: 1.6; }
+      .foot-note p { margin: 0; }
+
+      [hidden] { display: none !important; }
 
       @media (max-width: 480px) {
-        .wrap { padding: 16px 12px 48px; }
-        .lede { font-size: 1.35rem; }
-        .card { padding: 16px 14px 12px; }
-        .sortbox { flex: 1 1 100%; }
-        .sortbox select { flex: 1; }
+        .wrap { padding: 20px 16px 48px; }
+        .tabs { gap: 20px; }
+        .tab { font-size: .95rem; }
       }
     </style>
   </head>
   <body>
     <main class="wrap">
-      <h1 class="lede">Bài mới nhất từ các trang Facebook đang theo dõi</h1>
-      <p class="sub">Mỗi trang chỉ hiện đúng 1 bài đăng mới nhất của nó — bài ghim (mục “Đáng chú ý”) đã được bỏ qua. Bài mới hơn xếp trước.</p>
+      <p class="updated">Cập nhật dữ liệu: 01/12/2026 · 12:56</p>
 
-      <div class="snapshot" role="status">
-        <span class="dot" aria-hidden="true"></span>
-        <span>Dữ liệu lấy lúc <strong>12:56, thứ Ba 01/12/2026</strong></span>
-        <span class="sep" aria-hidden="true">·</span>
-        <span><strong>22</strong> trang</span>
-        <span class="sep" aria-hidden="true">·</span>
-        <span><strong>22</strong> bài mới nhất</span>
-      </div>
+      <nav class="tabs" role="tablist" aria-label="Chế độ xem">
+        <button type="button" class="tab" id="tab-news" role="tab" aria-selected="true" aria-controls="view-news">Những tin mới nhất</button>
+        <button type="button" class="tab" id="tab-drl" role="tab" aria-selected="false" aria-controls="view-drl">Phân loại theo mục ĐRL</button>
+      </nav>
 
-      <p class="sub" style="margin-top: 12px;"><strong>2 trang mới</strong> được tìm thấy qua bài chia sẻ và đã được nhấn Theo dõi: <strong>Miss &amp; Mister HUB - Nét Đẹp Sinh Viên Ngân Hàng</strong> (tìm thấy qua bài SaigonISB chia sẻ) và <strong>Khoa Ngoại Ngữ - Trường Đại học Ngân Hàng TP. HCM</strong> (tìm thấy qua bài Đoàn Hội Khoa Ngoại Ngữ chia sẻ).</p>
+      <section id="view-news" role="tabpanel" aria-labelledby="tab-news"></section>
 
-      <p class="sub" style="margin-top: 12px;">Trong danh sách 34 trang ban đầu, còn <strong>14 trang chưa có dữ liệu vì không tìm thấy trang</strong>: Phòng Công tác Sinh viên (không có fanpage riêng); CLB Chứng khoán, CLB Ngân hàng, CLB Tài chính, CLB Kế toán - Kiểm toán A2C, CLB Quản trị &amp; Marketing BMC, Ban Truyền thông, Đội Công tác Xã hội cấp trường, CLB Tình nguyện VNC, CLB Khiêu vũ, CLB Kỹ năng, CLB Bóng rổ, CLB Cầu lông, CLB Bóng đá BNA — đều không tìm thấy trang HUB đúng tên.</p>
-
-      <section class="controls" aria-label="Lọc và sắp xếp">
-        <div class="chips" id="pageChips" role="group" aria-label="Lọc theo trang"></div>
-        <div class="row">
-          <label class="search">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg>
-            <input type="search" id="searchInput" placeholder="Tìm trong nội dung bài…" aria-label="Tìm trong nội dung bài" />
-          </label>
-          <label class="sortbox">Sắp xếp
-            <select id="sortSelect" aria-label="Sắp xếp bài">
-              <option value="newest" selected>Mới nhất trước</option>
-              <option value="likes">Nhiều lượt thích nhất</option>
-              <option value="comments">Nhiều bình luận nhất</option>
-            </select>
-          </label>
-        </div>
+      <section id="view-drl" role="tabpanel" aria-labelledby="tab-drl" hidden>
+        <div id="drl-list"></div>
+        <div id="drl-detail" hidden></div>
       </section>
 
-      <section class="feed" id="feed" aria-live="polite"></section>
-
-      <footer>
-        <p>Nội dung và số liệu tương tác được chép từ bài đăng gốc trên Facebook tại thời điểm lấy dữ liệu ở trên; bấm “Xem bài trên Facebook” để đọc bản gốc và tương tác trực tiếp. Lượt chia sẻ chỉ có trong phần thống kê khi Facebook hiển thị công khai con số này.</p>
-        <p>Trang được cập nhật bằng cách quét lại các fanpage theo lịch — bài đăng mới hơn thời điểm trên sẽ xuất hiện ở lần cập nhật tiếp theo.</p>
+      <footer class="foot-note">
+        <p>Phân loại theo bảng điểm rèn luyện của Trường; bài chưa chắc chắn được để ở mục “Cần bạn xác định”.</p>
       </footer>
     </main>
 
     <script>
-      var FETCHED_AT = new Date("2026-12-01T12:56:00+07:00");
-
       var POSTS = [
         {
-          id: "tuyensinh",
-          pageName: "HUB - Tư vấn tuyển sinh Trường Đại học Ngân hàng TP. Hồ Chí Minh",
-          pageShort: "HUB - Tư vấn tuyển sinh",
-          initials: "TS",
-          color: "#1c7ed6",
-          pageUrl: "https://www.facebook.com/tuyensinhdaihocnganhang",
-          postUrl: "https://www.facebook.com/tuyensinhdaihocnganhang/posts/pfbid02En6WmYgvzTAauaSaNxx5yduVd9BDUMCSNrPYBVphA2Zxsr8Gx6E27NJL5xdjfHD8l",
-          timeISO: "2026-12-01T08:30:00+07:00",
-          timeLabel: "Thứ Ba, 01/12/2026 · 08:30",
-          headline: "Cùng HUB khám phá ngành học, định hướng tương lai tại THPT Lai Vung 1",
-          text: "Cùng HUB khám phá ngành học, định hướng tương lai tại THPT Lai Vung 1 — buổi tư vấn tuyển sinh giới thiệu các ngành học và học bổng của Trường Đại học Ngân hàng TP. Hồ Chí Minh đến học sinh trường THPT Lai Vung 1.",
-          media: "13 ảnh kèm bài",
-          links: [],
-          likes: 5,
-          likesDetail: "",
-          comments: 0,
-          shares: null
-        },
-        {
-          id: "phaply",
-          pageName: "CLB Pháp Lý HUB - JC",
-          pageShort: "CLB Pháp Lý HUB - JC",
-          initials: "JC",
-          color: "#5f3dc4",
-          pageUrl: "https://www.facebook.com/CLBPHAPLYHUB",
-          postUrl: "https://www.facebook.com/CLBPHAPLYHUB/posts/pfbid02Pa7AU1JSUaAvpCY1hMrSz4SguGV49DH5aCGAiJoHrgJ1bkjpfLyvoygwYH3Fw1CTl",
-          timeISO: "2026-12-01T08:00:00+07:00",
-          timeLabel: "Thứ Ba, 01/12/2026 · 08:00",
-          headline: "[JC - SHARING LEGAL ENGLISH NO. 41] Các nguyên tắc cơ bản của luật hợp đồng",
-          text: "[JC - SHARING LEGAL ENGLISH NO. 41] Các nguyên tắc cơ bản của luật hợp đồng (contract law): offer (đề nghị giao kết), acceptance (chấp nhận đề nghị), consideration (giá trị đối ứng), intention (ý định tạo lập quan hệ pháp lý) và capacity (năng lực chủ thể).",
-          media: "12 ảnh kèm bài",
-          links: [],
-          likes: 6,
-          likesDetail: "Yêu thích 4, Thích 2",
-          comments: 1,
-          shares: null
-        },
-        {
-          id: "missmister",
-          pageName: "Miss & Mister HUB - Nét Đẹp Sinh Viên Ngân Hàng",
-          pageShort: "Miss & Mister HUB",
-          initials: "MM",
-          color: "#c2255c",
-          pageUrl: "https://www.facebook.com/NetdepSinhvienDHNH",
-          postUrl: "https://www.facebook.com/NetdepSinhvienDHNH/posts/pfbid02T2WRM8sysn8a1xq4nmWDvn6nesTW9dmePYXN9BLCS2JEqxm1VygS6zMny17JPcA4l",
-          timeISO: "2026-11-30T23:36:00+07:00",
-          timeLabel: "Thứ Hai, 30/11/2026 · 23:36",
-          headline: "FACT: TỔ CHỨC NÀO ĐÓ PHẢI ĐÓNG FORM ĐĂNG KÝ THAM GIA BÁN KẾT SAU 5 TIẾNG MỞ ĐƠN VÌ BỊ KHỦNG BỐ SỐ LƯỢNG",
-          text: "FACT: TỔ CHỨC NÀO ĐÓ PHẢI ĐÓNG FORM ĐĂNG KÝ THAM GIA BÁN KẾT SAU 5 TIẾNG MỞ ĐƠN VÌ BỊ KHỦNG BỐ SỐ LƯỢNG\n\nTrang Miss & Mister HUB - Nét Đẹp Sinh Viên Ngân Hàng (12K người theo dõi) — trang mới được tìm thấy qua bài chia sẻ của SaigonISB và đã được nhấn Theo dõi.",
-          media: "",
-          sharedNote: "Trang mới: tìm thấy qua bài chia sẻ của SaigonISB, đã nhấn Theo dõi. Bài chỉ có văn bản, không có ảnh/video.",
-          links: [],
-          likes: 84,
-          likesDetail: "Thích 42, Yêu thích 20, Haha 11",
-          comments: 31,
-          shares: 3
-        },
-        {
-          id: "saigonisb",
-          pageName: "Viện Đào Tạo Quốc Tế - Trường ĐH Ngân Hàng TP.HCM",
-          pageShort: "SaigonISB",
-          initials: "ISB",
-          color: "#7a4a12",
-          pageUrl: "https://www.facebook.com/saigonisb.hub",
-          postUrl: "https://www.facebook.com/saigonisb.hub/posts/pfbid02xZo7MMXEJF56a6XhUZWRCNi9JNfYS4cFshDR9ch3LsgqKH1mrr5o4gzQK9WW5C6cl",
-          timeISO: "2026-11-30T22:05:00+07:00",
-          timeLabel: "Thứ Hai, 30/11/2026 · 22:05",
-          headline: "Chúc mừng Yến Vy đạt tấm vé vào thẳng chung kết cuộc thi Miss & Mister HUB - Nét Đẹp Sinh Viên Ngân Hàng 🎉",
-          text: "Chúc mừng Yến Vy đạt tấm vé vào thẳng chung kết cuộc thi Miss & Mister HUB - Nét Đẹp Sinh Viên Ngân Hàng 🎉 Hãy cùng dõi theo và cổ vũ cho Vy nhé!",
-          media: "1 ảnh (album “Nét đẹp sinh viên SaigonISB”)",
-          sharedNote: "Bài chia sẻ lại bài của Miss & Mister HUB (30/11/2026 · 20:00): Cập nhật Top 5 thí sinh được yêu thích nhất, bình chọn từ 19h00 28/11/2026 đến 19h00 02/12/2026",
-          links: [
-            { label: "Bài Top 5 thí sinh được yêu thích nhất", href: "https://www.facebook.com/share/p/1AK9nU7P1V/" }
-          ],
-          likes: 1,
-          likesDetail: "",
-          comments: null,
-          shares: null
-        },
-        {
-          id: "guitar",
-          pageName: "CLB Guitar Đại Học Ngân Hàng TP.HCM",
-          pageShort: "CLB Guitar HUB",
-          initials: "GT",
-          color: "#862e9c",
-          pageUrl: "https://www.facebook.com/guitarclub.hub",
-          postUrl: "https://www.facebook.com/guitarclub.hub/posts/pfbid02eQFBzyxJUdgik94LAHH2s8PkiEveAw2KeV18y6F39sjJ4qf9kXm5umrCLFZWT6til",
-          timeISO: "2026-11-30T20:48:00+07:00",
-          timeLabel: "Thứ Hai, 30/11/2026 · 20:48",
-          headline: "[HẸN YÊU XIV: TỪ TÍNH | CHÍNH THỨC ĐÓNG FORM ĐĂNG KÝ]",
-          text: "[HẸN YÊU XIV: TỪ TÍNH | CHÍNH THỨC ĐÓNG FORM ĐĂNG KÝ] 🧲\nCó lẽ sức hút của TỪ TÍNH đã đến sớm hơn chúng mình dự kiến!\nSau khoảng thời gian mở đăng ký, HẸN YÊU XIV đã nhận được rất nhiều sự quan tâm từ các bạn sinh viên.\n💌 Chúng mình xin cảm ơn tất cả các bạn đã dành tình cảm và lựa chọn đồng hành cùng chương trình.\n📌 FORM ĐĂNG KÝ HẸN YÊU XIV: TỪ TÍNH CHÍNH THỨC ĐÓNG SỚM HƠN DỰ KIẾN!\nCác bạn đã đăng ký thành công hãy chuẩn bị một tinh thần thật đẹp, một bộ outfit thật xinh để cùng HẸN YÊU “chạm” vào những khoảnh khắc đáng nhớ nhất nhé! 🥺\nBên cạnh đó với những bạn chưa kịp đăng ký lần này, chúng mình hy vọng sẽ có dịp gặp lại các bạn trong những chương trình sắp tới và HẸN YÊU sẽ luôn ở đây chờ bạn.\n(TTKT - Bánh Quy, Sa)\n#HENYEUXIV #TUTINH #NAORANHCF #GUITARHUB\n-----------------------------------------\nTHÔNG TIN CHI TIẾT ĐÊM NHẠC HẸN YÊU XIV: TỪ TÍNH - NĂM 2026:\n⏰ Thời gian: 16h30 - 22h00 ngày 22/12/2026.\n📍 Địa điểm: Hội trường lớn trường Đại học Ngân hàng TP. HCM, cơ sở Thủ Đức.\n📌 Đối tượng tham gia: Toàn thể sinh viên trường Đại học Ngân hàng TP. HCM, các bạn có niềm đam mê âm nhạc, muốn hoà mình vào không gian âm nhạc và “bật mode” lãng mạn.\n📌 Quyền lợi tham gia: Cộng điểm phân loại đoàn viên đối với sinh viên HUB khi tham gia.\n📌 Đêm nhạc được mở miễn phí cho toàn bộ người tham gia.\n✨ Đêm nhạc HẸN YÊU là chương trình thường niên của CLB Guitar HUB, với mong muốn mang đến cho các bạn sinh viên những trải nghiệm âm nhạc chân thật và gần gũi nhất.\n-----------------------------------------\nCLB Guitar Trường Đại học Ngân hàng TP. HCM - nơi nuôi dưỡng và phát triển những trái tim say mê Guitar, âm nhạc và nghệ thuật.\n-----------------------------------------\nKênh thông tin chính thức:\n➤ Fanpage: https://www.facebook.com/guitarclub.hub/\n➤ Instagram: https://www.instagram.com/guitarclub.hub/\n➤ Threads: https://www.threads.net/@guitarclub.hub\n➤ YouTube: https://www.youtube.com/@clbguitaraihocnganhang6380\n➤ Tiktok: https://www.tiktok.com/@clbguitarhub\n➤ Email: clb.guitar@hub.edu.vn\n➤ Hotline: 0962557956 (Trưởng BTC - An Thư); 0937074316 (Trưởng ban TTKT - Hữu Hào).",
-          media: "1 ảnh kèm bài",
-          links: [],
-          likes: 84,
-          likesDetail: "Yêu thích 39, Thích 28, Thương thương 10",
-          comments: 50,
-          shares: 8
-        },
-        {
-          id: "tuoitre",
-          pageName: "Tuổi trẻ HUB - Tình nguyện vì cộng đồng",
-          pageShort: "Tuổi trẻ HUB",
-          initials: "TT",
-          color: "#1971c2",
-          pageUrl: "https://www.facebook.com/tuoitre.hub",
-          postUrl: "https://www.facebook.com/tuoitre.hub/posts/pfbid0VPEqDdRmwutbTzvUrvMv6hm54v6JLMVbLUfyt1JXZmGJmD8Ka6PemGr8Suhb3nJNl",
-          timeISO: "2026-07-31T18:19:00+07:00",
-          timeLabel: "Thứ Sáu, 31/07/2026 · 18:19",
-          headline: "[MÙA HÈ XANH 2026] – LỜI TRI ÂN SÂU SẮC GỬI ĐẾN QUÝ THẦY CÔ, CÁC ĐƠN VỊ ĐỒNG HÀNH VÀ NHÀ TÀI TRỢ ✨",
-          text: "[MÙA HÈ XANH 2026] – LỜI TRI ÂN SÂU SẮC GỬI ĐẾN QUÝ THẦY CÔ, CÁC ĐƠN VỊ ĐỒNG HÀNH VÀ NHÀ TÀI TRỢ ✨\n“Mang yêu thương đi tô màu đất nước\nĐem sức trẻ sưởi ấm tâm hồn thơ\nNhìn nụ cười trên môi em rạng rỡ\nLòng chiến sĩ chảy dòng máu sục sôi.”\n🍃\nCác bạn ơi, những ngày hè rực rỡ của Chiến dịch Tình nguyện Mùa hè Xanh HUB 2026 đã chính thức đi đến chặng cuối cùng, khép lại một hành trình thật đẹp, thật ý nghĩa, để lại trong tim mỗi chiến sĩ bao cảm xúc khó quên. 💖\nĐể làm nên một mùa chiến dịch thành công rực rỡ và trọn vẹn đến phút cuối cùng, Ban Chỉ huy xin được gửi lời cảm ơn chân thành và sâu sắc nhất đến tất cả những người đã luôn đồng hành và dõi theo chúng mình trên từng bước đường. 📢\nBan Chỉ huy xin được trân trọng vinh danh và gửi lời cảm ơn chân thành đến:\n✅ Quý Doanh nghiệp và Đối tác: Đã tài trợ nguồn lực, vật tư quyết định để chúng tôi hoàn thành xuất sắc nhiệm vụ; đặc biệt là Công ty Cổ phần Thương mại - Dịch vụ 3 Miền – Đơn vị tài trợ Kim Cương, cùng Công ty TNHH MTV Thương hiệu Tài Đức – Đơn vị tài trợ Vàng đã luôn sát cánh và tiếp thêm sức mạnh cho các chiến sĩ trên hành trình tình nguyện.\n✅ Quý Nhà tài trợ và Mạnh thường quân: Đã sẻ chia những suất học bổng, phần quà nghĩa tình, mang lại niềm vui và động lực to lớn cho các em nhỏ và bà con tại địa phương.\n✅ Quý Thầy Cô và Cựu sinh viên HUB: Hậu phương vững chắc luôn theo sát, truyền lửa và tiếp sức để các chiến sĩ thêm vững tin bước tiếp trên chặng đường tình nguyện.\n🔔 Chiến dịch Tình nguyện Mùa hè Xanh HUB 2026 đã sắp khép lại, nhưng những giá trị yêu thương được kiến tạo sẽ còn mãi lan tỏa, trở thành nguồn cảm hứng để tuổi trẻ HUB tiếp tục viết nên những mùa hè thật xanh – thật đẹp – thật ý nghĩa trong tương lai.\n———————————————————\n📎 Mọi thắc mắc xin vui lòng liên hệ:\n📩 Email: hoisinhvien@hub.edu.vn.\n☎️ Đ/c Nguyễn Phúc Nhật Giang - Chỉ huy Trưởng Chiến dịch (SÐT: 0948.014.859).\n☎️ Đ/c Trần Trọng Thái - Chỉ huy Phó Chiến dịch (SĐT: 0387.833.167).\n☎️ Đ/c Ngô Thị Kiều Vy - Chỉ huy Phó Chiến dịch (SĐT: 0817.080.379).\n#YOUTHHUB #HSVHUB #MUAHEXANHHUB2026\n(Ban Chỉ huy Chiến dịch Mùa hè Xanh HUB 2026)",
-          media: "3 ảnh kèm bài",
-          links: [],
-          likes: 41,
-          likesDetail: "Yêu thích 26, Thích 14",
-          comments: 2,
-          shares: null
-        },
-        {
-          id: "vobu",
-          pageName: "CLB Phát Thanh ĐH Ngân Hàng - VoBU",
-          pageShort: "CLB Phát Thanh VoBU",
-          initials: "VB",
-          color: "#d9480f",
-          pageUrl: "https://web.facebook.com/ClbPhatthanhDHNH",
-          postUrl: "https://www.facebook.com/ClbPhatthanhDHNH/posts/pfbid035sy6AWut5wG8jj9j8G1ixG3qL4KWu9kFNb5AbCNGKJZR4fVWmtBjB4vpo4oUQoNel",
-          timeISO: "2026-11-28T20:00:00+07:00",
-          timeLabel: "Thứ Bảy, 28/11/2026 · 20:00",
-          headline: "[VoBU | NHẮC NHỞ CHECK MAIL KẾT QUẢ VÒNG 1 TUYỂN CTV V24: THE SOUND OF US]",
-          text: "🌟 Những thanh âm mới đang dần được gọi tên! Hiện tại, CLB Phát thanh đã gửi email thông báo kết quả vòng 1 đến địa chỉ email cá nhân của các bạn ứng viên.\n🌟 Các bạn hãy nhanh chóng kiểm tra hộp thư đến (Inbox), đồng thời đừng quên kiểm tra cả mục Thư rác (Spam/Junk) để không bỏ lỡ thông tin quan trọng nhé!\n🌟 Đặc biệt, hãy đọc kỹ nội dung email và thực hiện các hướng dẫn được đính kèm. Đừng quên phản hồi trong thời hạn quy định để không bỏ lỡ cơ hội trở thành một phần của đại gia đình Nhà Cam nha!\n🎙️ Một hành trình mới đang chờ những thanh âm phù hợp. Tụi mình rất mong được gặp các bạn trong chặng đường sắp tới!\nTHE SOUND OF US – EVERY VOICE, ONE STORY!\n------------------------------------------------------------\nTHÔNG TIN TUYỂN CTV V24\n🌱 Vòng 1 - SIGNAL: Điền CV (Từ ngày 13/11/2026 - ngày 27/11/2026)\n🌱 Vòng 2 - RESONANCE: Phỏng vấn (Ngày 29/11/2026)\nVị trí ứng tuyển:\n🔎 Ban Phát thanh\n🔎 Ban Truyền thông - Kỹ thuật\n🔎 Ban Sự kiện\n👥 Đối tượng tham gia: Toàn thể sinh viên Trường Đại học Ngân hàng TP.HCM.\n------------------------------------------------------------\nCÁCH THỨC THAM GIA\n- Thời gian mở link đăng ký: 20h00 ngày 13/11/2026 đến 23h59 ngày 27/11/2026.\n- Link đăng ký ứng tuyển CTV V24: https://forms.gle/KHLTW3P97fZxiuP2A\n- Tham khảo CV tại đây nhé: https://shorturl.at/2ysTQ\nNgoài ra, bạn cũng có thể tự tạo CV cho chính mình.\n------------------------------------------------------------\nTHÔNG TIN LIÊN HỆ\n📩 Email: clb.phatthanh@hub.edu.vn\n🌐 Fanpage: CLB Phát Thanh ĐH Ngân Hàng - VoBU\n🌟Trưởng BTC: Nguyễn Thị Mỹ Tiên\n📞SĐT: 0962296167",
-          media: "1 ảnh đồ họa kèm bài",
-          links: [
-            { label: "Form đăng ký CTV V24", href: "https://forms.gle/KHLTW3P97fZxiuP2A" },
-            { label: "Tham khảo CV", href: "https://shorturl.at/2ysTQ" },
-            { label: "Email: clb.phatthanh@hub.edu.vn", href: "mailto:clb.phatthanh@hub.edu.vn" }
-          ],
-          likes: 14,
-          likesDetail: "",
-          comments: 6,
-          shares: null
-        },
-        {
-          id: "ktqt",
-          pageName: "Đoàn Khoa Kinh tế Quốc tế - HUB",
-          pageShort: "Đoàn Khoa Kinh tế Quốc tế",
-          initials: "KT",
-          color: "#e8590c",
-          pageUrl: "https://www.facebook.com/doan.ktqt.hub",
-          postUrl: "https://www.facebook.com/doan.ktqt.hub/posts/pfbid0bbdfufh9QQhK4145L9wsxtbtJhbKqGY3XqbB8bvETmyeyhTLQMHxWVakiYhXm95Ql",
-          timeISO: "2026-11-30T20:01:00+07:00",
-          timeLabel: "Thứ Hai, 30/11/2026 · 20:01",
-          headline: "[WISEX 2026_TALKSHOW 'RANH GIỚI'] Giới thiệu MC Phương Uyên và MC Phú Vinh",
-          text: "[WISEX 2026_TALKSHOW 'RANH GIỚI'] Giới thiệu MC Phương Uyên và MC Phú Vinh — hai MC sẽ dẫn dắt talkshow WISEX \"Ranh Giới\", diễn ra lúc 17h00 ngày 03/12/2026.",
-          media: "2 ảnh kèm bài",
-          links: [],
-          likes: 68,
-          likesDetail: "",
-          comments: 12,
-          shares: 2
-        },
-        {
-          id: "qtkd",
-          pageName: "Đoàn khoa Quản trị Kinh doanh - Trường Đại học Ngân hàng TP. HCM",
-          pageShort: "Đoàn khoa Quản trị Kinh doanh",
-          initials: "QT",
-          color: "#2f9e44",
-          pageUrl: "https://www.facebook.com/doankhoaqtkdhub",
-          postUrl: "https://www.facebook.com/doankhoaqtkdhub/posts/pfbid02tjZ3Lvds4heguGvFQdYrYPn2QapewxtANyBBWZ7KuCLR8FH7z1EQo3rAp825MD7zl",
-          timeISO: "2026-11-30T20:00:00+07:00",
-          timeLabel: "Thứ Hai, 30/11/2026 · 20:00",
-          headline: "[ĐKQTKD - TIN TỐT VIỆC TỐT] Ông Nguyễn Hồng Dân - Người lặng lẽ vá đường vì cộng đồng",
-          text: "[ĐKQTKD - TIN TỐT VIỆC TỐT] Ông Nguyễn Hồng Dân - Người lặng lẽ vá đường vì cộng đồng (nguồn: thanhnien.vn). Câu chuyện về người đàn ông lặng lẽ vá đường vì cộng đồng, lan tỏa việc tốt trong chuyên mục Tin tốt việc tốt của Đoàn khoa Quản trị Kinh doanh.",
-          media: "1 ảnh kèm bài",
-          links: [],
-          likes: 61,
-          likesDetail: "Yêu thích 43, Thích 12, Thương thương 6",
-          comments: 14,
-          shares: null
-        },
-        {
-          id: "bee",
-          pageName: "BEE CLUB HUB - Banking English Enthusiasts",
-          pageShort: "BEE CLUB HUB",
-          initials: "BE",
-          color: "#f08c00",
-          pageUrl: "https://www.facebook.com/beeclubhub.bankingenglishenthusiasts",
-          postUrl: "https://www.facebook.com/beeclubhub.bankingenglishenthusiasts/posts/pfbid0SFJ6uDgM85nzeumTc2TMW5Ehbg4t9EKX5Skb5wkgzjd81Rqo1r91XE565AKC1Cmel",
-          timeISO: "2026-11-30T19:51:00+07:00",
-          timeLabel: "Thứ Hai, 30/11/2026 · 19:51",
-          headline: "[BEE CLUB - HTTT] CLC High Quality Open Badminton Tournament 2026",
-          text: "[BEE CLUB - HTTT] Giải cầu lông CLC High Quality Open Badminton Tournament 2026. Đăng ký từ 25/11 đến 05/12/2026; khai mạc 07h30 ngày 13/12/2026, chung kết 18h30 ngày 13/12/2026 tại sân An Bình 2.",
-          media: "1 ảnh kèm bài",
-          sharedNote: "Ghi chú: BEE CLUB là tên mới của BEC (Banking English Enthusiasts) — đang chờ xác nhận đây có đúng là CLB cần theo dõi không.",
-          links: [],
-          likes: 23,
-          likesDetail: "Yêu thích 20, Thích 3",
-          comments: 9,
-          shares: null
+          id: "hubmain",
+          pageName: "Trường Đại học Ngân hàng TP. Hồ Chí Minh - HUB",
+          pageUrl: "https://www.facebook.com/DHNHTPHCM.HUB",
+          postUrl: "https://www.facebook.com/reel/1645807310355725",
+          timeISO: "2026-12-01T10:35:00+07:00",
+          headline: "HUB NEWS – SỐ 11 | HUB CHUYỂN MÌNH – VƯƠN TẦM PHÁT TRIỂN",
+          text: "HUB NEWS – SỐ 11 | HUB CHUYỂN MÌNH – VƯƠN TẦM PHÁT TRIỂN — bản tin video (reel) số 11 của Trường Đại học Ngân hàng TP. Hồ Chí Minh. Trang chính thức của trường (138K người theo dõi, đã xác minh)."
         },
         {
           id: "taichinh",
           pageName: "Đoàn Hội Khoa Tài Chính - Trường Đại học Ngân Hàng TP.HCM",
-          pageShort: "Đoàn Hội Khoa Tài Chính",
-          initials: "TC",
-          color: "#0b7285",
           pageUrl: "https://web.facebook.com/DoanHoikhoaTaichinh.HUB",
           postUrl: "https://www.facebook.com/DoanHoikhoaTaichinh.HUB/posts/pfbid02wTacGBjkR7nW4EVZzVtdF8VodXgDWduJwZLuDwLHLsPcMnnevk6FhuHjUPuCVUz4l",
           timeISO: "2026-12-01T09:00:00+07:00",
-          timeLabel: "Thứ Ba, 01/12/2026 · 09:00",
           headline: "[ĐHKTC - NHÀ QUẢN LÝ TÀI CHÍNH CÁ NHÂN THÔNG THÁI] LỜI CẢM ƠN VÀ TRI ÂN ĐẾN QUÝ NHÀ TÀI TRỢ ĐỒNG HÀNH CÙNG CUỘC THI 'FINANCIAL MASTERY'",
-          text: "[ĐHKTC - NHÀ QUẢN LÝ TÀI CHÍNH CÁ NHÂN THÔNG THÁI] LỜI CẢM ƠN VÀ TRI ÂN ĐẾN QUÝ NHÀ TÀI TRỢ ĐỒNG HÀNH CÙNG CUỘC THI 'FINANCIAL MASTERY' — bài cảm ơn và tri ân các nhà tài trợ đã đồng hành cùng cuộc thi Nhà quản lý tài chính cá nhân thông thái 'Financial Mastery' của Đoàn Hội Khoa Tài Chính.",
-          media: "19 ảnh kèm bài",
-          links: [],
-          likes: 39,
-          likesDetail: "",
-          comments: 22,
-          shares: 2
+          text: "[ĐHKTC - NHÀ QUẢN LÝ TÀI CHÍNH CÁ NHÂN THÔNG THÁI] LỜI CẢM ƠN VÀ TRI ÂN ĐẾN QUÝ NHÀ TÀI TRỢ ĐỒNG HÀNH CÙNG CUỘC THI 'FINANCIAL MASTERY' — bài cảm ơn và tri ân các nhà tài trợ đã đồng hành cùng cuộc thi Nhà quản lý tài chính cá nhân thông thái 'Financial Mastery' của Đoàn Hội Khoa Tài Chính."
+        },
+        {
+          id: "tuyensinh",
+          pageName: "HUB - Tư vấn tuyển sinh Trường Đại học Ngân hàng TP. Hồ Chí Minh",
+          pageUrl: "https://www.facebook.com/tuyensinhdaihocnganhang",
+          postUrl: "https://www.facebook.com/tuyensinhdaihocnganhang/posts/pfbid02En6WmYgvzTAauaSaNxx5yduVd9BDUMCSNrPYBVphA2Zxsr8Gx6E27NJL5xdjfHD8l",
+          timeISO: "2026-12-01T08:30:00+07:00",
+          headline: "Cùng HUB khám phá ngành học, định hướng tương lai tại THPT Lai Vung 1",
+          text: "Cùng HUB khám phá ngành học, định hướng tương lai tại THPT Lai Vung 1 — buổi tư vấn tuyển sinh giới thiệu các ngành học và học bổng của Trường Đại học Ngân hàng TP. Hồ Chí Minh đến học sinh trường THPT Lai Vung 1."
+        },
+        {
+          id: "phaply",
+          pageName: "CLB Pháp Lý HUB - JC",
+          pageUrl: "https://www.facebook.com/CLBPHAPLYHUB",
+          postUrl: "https://www.facebook.com/CLBPHAPLYHUB/posts/pfbid02Pa7AU1JSUaAvpCY1hMrSz4SguGV49DH5aCGAiJoHrgJ1bkjpfLyvoygwYH3Fw1CTl",
+          timeISO: "2026-12-01T08:00:00+07:00",
+          headline: "[JC - SHARING LEGAL ENGLISH NO. 41] Các nguyên tắc cơ bản của luật hợp đồng",
+          text: "[JC - SHARING LEGAL ENGLISH NO. 41] Các nguyên tắc cơ bản của luật hợp đồng (contract law): offer (đề nghị giao kết), acceptance (chấp nhận đề nghị), consideration (giá trị đối ứng), intention (ý định tạo lập quan hệ pháp lý) và capacity (năng lực chủ thể)."
+        },
+        {
+          id: "missmister",
+          pageName: "Miss & Mister HUB - Nét Đẹp Sinh Viên Ngân Hàng",
+          pageUrl: "https://www.facebook.com/NetdepSinhvienDHNH",
+          postUrl: "https://www.facebook.com/NetdepSinhvienDHNH/posts/pfbid02T2WRM8sysn8a1xq4nmWDvn6nesTW9dmePYXN9BLCS2JEqxm1VygS6zMny17JPcA4l",
+          timeISO: "2026-11-30T23:36:00+07:00",
+          headline: "FACT: TỔ CHỨC NÀO ĐÓ PHẢI ĐÓNG FORM ĐĂNG KÝ THAM GIA BÁN KẾT SAU 5 TIẾNG MỞ ĐƠN VÌ BỊ KHỦNG BỐ SỐ LƯỢNG",
+          text: "FACT: TỔ CHỨC NÀO ĐÓ PHẢI ĐÓNG FORM ĐĂNG KÝ THAM GIA BÁN KẾT SAU 5 TIẾNG MỞ ĐƠN VÌ BỊ KHỦNG BỐ SỐ LƯỢNG\n\nTrang Miss & Mister HUB - Nét Đẹp Sinh Viên Ngân Hàng (12K người theo dõi) — trang mới được tìm thấy qua bài chia sẻ của SaigonISB và đã được nhấn Theo dõi."
+        },
+        {
+          id: "saigonisb",
+          pageName: "Viện Đào Tạo Quốc Tế - Trường ĐH Ngân Hàng TP.HCM",
+          pageUrl: "https://www.facebook.com/saigonisb.hub",
+          postUrl: "https://www.facebook.com/saigonisb.hub/posts/pfbid02xZo7MMXEJF56a6XhUZWRCNi9JNfYS4cFshDR9ch3LsgqKH1mrr5o4gzQK9WW5C6cl",
+          timeISO: "2026-11-30T22:05:00+07:00",
+          headline: "Chúc mừng Yến Vy đạt tấm vé vào thẳng chung kết cuộc thi Miss & Mister HUB - Nét Đẹp Sinh Viên Ngân Hàng 🎉",
+          text: "Chúc mừng Yến Vy đạt tấm vé vào thẳng chung kết cuộc thi Miss & Mister HUB - Nét Đẹp Sinh Viên Ngân Hàng 🎉 Hãy cùng dõi theo và cổ vũ cho Vy nhé!"
+        },
+        {
+          id: "guitar",
+          pageName: "CLB Guitar Đại Học Ngân Hàng TP.HCM",
+          pageUrl: "https://www.facebook.com/guitarclub.hub",
+          postUrl: "https://www.facebook.com/guitarclub.hub/posts/pfbid02eQFBzyxJUdgik94LAHH2s8PkiEveAw2KeV18y6F39sjJ4qf9kXm5umrCLFZWT6til",
+          timeISO: "2026-11-30T20:48:00+07:00",
+          headline: "[HẸN YÊU XIV: TỪ TÍNH | CHÍNH THỨC ĐÓNG FORM ĐĂNG KÝ]",
+          text: "[HẸN YÊU XIV: TỪ TÍNH | CHÍNH THỨC ĐÓNG FORM ĐĂNG KÝ] 🧲\nCó lẽ sức hút của TỪ TÍNH đã đến sớm hơn chúng mình dự kiến!\nSau khoảng thời gian mở đăng ký, HẸN YÊU XIV đã nhận được rất nhiều sự quan tâm từ các bạn sinh viên.\n💌 Chúng mình xin cảm ơn tất cả các bạn đã dành tình cảm và lựa chọn đồng hành cùng chương trình.\n📌 FORM ĐĂNG KÝ HẸN YÊU XIV: TỪ TÍNH CHÍNH THỨC ĐÓNG SỚM HƠN DỰ KIẾN!\nCác bạn đã đăng ký thành công hãy chuẩn bị một tinh thần thật đẹp, một bộ outfit thật xinh để cùng HẸN YÊU “chạm” vào những khoảnh khắc đáng nhớ nhất nhé! 🥺\nBên cạnh đó với những bạn chưa kịp đăng ký lần này, chúng mình hy vọng sẽ có dịp gặp lại các bạn trong những chương trình sắp tới và HẸN YÊU sẽ luôn ở đây chờ bạn.\n(TTKT - Bánh Quy, Sa)\n#HENYEUXIV #TUTINH #NAORANHCF #GUITARHUB\n-----------------------------------------\nTHÔNG TIN CHI TIẾT ĐÊM NHẠC HẸN YÊU XIV: TỪ TÍNH - NĂM 2026:\n⏰ Thời gian: 16h30 - 22h00 ngày 22/12/2026.\n📍 Địa điểm: Hội trường lớn trường Đại học Ngân hàng TP. HCM, cơ sở Thủ Đức.\n📌 Đối tượng tham gia: Toàn thể sinh viên trường Đại học Ngân hàng TP. HCM, các bạn có niềm đam mê âm nhạc, muốn hoà mình vào không gian âm nhạc và “bật mode” lãng mạn.\n📌 Quyền lợi tham gia: Cộng điểm phân loại đoàn viên đối với sinh viên HUB khi tham gia.\n📌 Đêm nhạc được mở miễn phí cho toàn bộ người tham gia.\n✨ Đêm nhạc HẸN YÊU là chương trình thường niên của CLB Guitar HUB, với mong muốn mang đến cho các bạn sinh viên những trải nghiệm âm nhạc chân thật và gần gũi nhất.\n-----------------------------------------\nCLB Guitar Trường Đại học Ngân hàng TP. HCM - nơi nuôi dưỡng và phát triển những trái tim say mê Guitar, âm nhạc và nghệ thuật.\n-----------------------------------------\nKênh thông tin chính thức:\n➤ Fanpage: https://www.facebook.com/guitarclub.hub/\n➤ Instagram: https://www.instagram.com/guitarclub.hub/\n➤ Threads: https://www.threads.net/@guitarclub.hub\n➤ YouTube: https://www.youtube.com/@clbguitaraihocnganhang6380\n➤ Tiktok: https://www.tiktok.com/@clbguitarhub\n➤ Email: clb.guitar@hub.edu.vn\n➤ Hotline: 0962557956 (Trưởng BTC - An Thư); 0937074316 (Trưởng ban TTKT - Hữu Hào)."
+        },
+        {
+          id: "ktqt",
+          pageName: "Đoàn Khoa Kinh tế Quốc tế - HUB",
+          pageUrl: "https://www.facebook.com/doan.ktqt.hub",
+          postUrl: "https://www.facebook.com/doan.ktqt.hub/posts/pfbid0bbdfufh9QQhK4145L9wsxtbtJhbKqGY3XqbB8bvETmyeyhTLQMHxWVakiYhXm95Ql",
+          timeISO: "2026-11-30T20:01:00+07:00",
+          headline: "[WISEX 2026_TALKSHOW 'RANH GIỚI'] Giới thiệu MC Phương Uyên và MC Phú Vinh",
+          text: "[WISEX 2026_TALKSHOW 'RANH GIỚI'] Giới thiệu MC Phương Uyên và MC Phú Vinh — hai MC sẽ dẫn dắt talkshow WISEX \"Ranh Giới\", diễn ra lúc 17h00 ngày 03/12/2026."
+        },
+        {
+          id: "qtkd",
+          pageName: "Đoàn khoa Quản trị Kinh doanh - Trường Đại học Ngân hàng TP. HCM",
+          pageUrl: "https://www.facebook.com/doankhoaqtkdhub",
+          postUrl: "https://www.facebook.com/doankhoaqtkdhub/posts/pfbid02tjZ3Lvds4heguGvFQdYrYPn2QapewxtANyBBWZ7KuCLR8FH7z1EQo3rAp825MD7zl",
+          timeISO: "2026-11-30T20:00:00+07:00",
+          headline: "[ĐKQTKD - TIN TỐT VIỆC TỐT] Ông Nguyễn Hồng Dân - Người lặng lẽ vá đường vì cộng đồng",
+          text: "[ĐKQTKD - TIN TỐT VIỆC TỐT] Ông Nguyễn Hồng Dân - Người lặng lẽ vá đường vì cộng đồng (nguồn: thanhnien.vn). Câu chuyện về người đàn ông lặng lẽ vá đường vì cộng đồng, lan tỏa việc tốt trong chuyên mục Tin tốt việc tốt của Đoàn khoa Quản trị Kinh doanh."
+        },
+        {
+          id: "bee",
+          pageName: "BEE CLUB HUB - Banking English Enthusiasts",
+          pageUrl: "https://www.facebook.com/beeclubhub.bankingenglishenthusiasts",
+          postUrl: "https://www.facebook.com/beeclubhub.bankingenglishenthusiasts/posts/pfbid0SFJ6uDgM85nzeumTc2TMW5Ehbg4t9EKX5Skb5wkgzjd81Rqo1r91XE565AKC1Cmel",
+          timeISO: "2026-11-30T19:51:00+07:00",
+          headline: "[BEE CLUB - HTTT] CLC High Quality Open Badminton Tournament 2026",
+          text: "[BEE CLUB - HTTT] Giải cầu lông CLC High Quality Open Badminton Tournament 2026. Đăng ký từ 25/11 đến 05/12/2026; khai mạc 07h30 ngày 13/12/2026, chung kết 18h30 ngày 13/12/2026 tại sân An Bình 2."
         },
         {
           id: "htttql",
           pageName: "Khoa Hệ thống thông tin quản lý - Trường ĐH Ngân hàng TP.HCM - HUB",
-          pageShort: "Khoa HTTTQL - HUB",
-          initials: "HT",
-          color: "#1098ad",
           pageUrl: "https://www.facebook.com/htttql.hub",
           postUrl: "https://www.facebook.com/htttql.hub/posts/pfbid02bdpKXjXaP6279QjprRsQwBgWpsjvDNQz6WrkVkTgGxMFAiP54qRNVDyh8vvJmmQzl",
           timeISO: "2026-11-30T17:06:00+07:00",
-          timeLabel: "Thứ Hai, 30/11/2026 · 17:06",
           headline: "[HTTTQL] Ngày trở về - Khoa Hệ thống thông tin quản lý (28/11/2026)",
-          text: "[HTTTQL] Ngày trở về - Khoa Hệ thống thông tin quản lý, diễn ra ngày 28/11/2026: dịp cựu sinh viên Khoa HTTTQL trở về thăm trường, gặp lại thầy cô và bạn bè.",
-          media: "8 ảnh kèm bài",
-          sharedNote: "Ghi chú: đây là trang của Khoa HTTTQL, chưa phải trang Đoàn - Hội MIS — đang chờ xác nhận có dùng trang này thay cho Đoàn Hội MIS không.",
-          links: [],
-          likes: 30,
-          likesDetail: "",
-          comments: 4,
-          shares: null
-        },
-        {
-          id: "hubmain",
-          pageName: "Trường Đại học Ngân hàng TP. Hồ Chí Minh - HUB",
-          pageShort: "Trường ĐH Ngân hàng - HUB",
-          initials: "HUB",
-          color: "#0f5cad",
-          pageUrl: "https://www.facebook.com/DHNHTPHCM.HUB",
-          postUrl: "https://www.facebook.com/reel/1645807310355725",
-          timeISO: "2026-12-01T10:35:00+07:00",
-          timeLabel: "Thứ Ba, 01/12/2026 · 10:35",
-          headline: "HUB NEWS – SỐ 11 | HUB CHUYỂN MÌNH – VƯƠN TẦM PHÁT TRIỂN",
-          text: "HUB NEWS – SỐ 11 | HUB CHUYỂN MÌNH – VƯƠN TẦM PHÁT TRIỂN — bản tin video (reel) số 11 của Trường Đại học Ngân hàng TP. Hồ Chí Minh. Trang chính thức của trường (138K người theo dõi, đã xác minh).",
-          media: "1 video (reel) kèm bài",
-          mediaType: "video",
-          links: [],
-          likes: 10,
-          likesDetail: "",
-          comments: 0,
-          shares: 2
+          text: "[HTTTQL] Ngày trở về - Khoa Hệ thống thông tin quản lý, diễn ra ngày 28/11/2026: dịp cựu sinh viên Khoa HTTTQL trở về thăm trường, gặp lại thầy cô và bạn bè."
         },
         {
           id: "luatkinhte",
           pageName: "Đoàn - Hội khoa Luật Kinh tế HUB",
-          pageShort: "Đoàn - Hội khoa Luật Kinh tế",
-          initials: "LK",
-          color: "#a61e4d",
           pageUrl: "https://www.facebook.com/doanhoi.luatkinhte.hub",
           postUrl: "https://www.facebook.com/doanhoi.luatkinhte.hub/posts/pfbid0S2WygGjcfM6GGzMyoAsh254ZbJ2LUJYq3qEvmq9GwWHEuCcqd3BH1kvEY7kuVx4fl",
           timeISO: "2026-11-30T13:00:00+07:00",
-          timeLabel: "Thứ Hai, 30/11/2026 · 13:00",
           headline: "Phiên tòa giả định: \"Tổ chức sử dụng trái phép chất ma túy\"",
-          text: "Phiên tòa giả định: \"Tổ chức sử dụng trái phép chất ma túy\" — diễn ra 8h30-11h30 Thứ Năm 03/12/2026 tại Phòng Thực hành Luật.",
-          media: "1 ảnh kèm bài",
-          links: [],
-          likes: 22,
-          likesDetail: "Thích 15, Yêu thích 7",
-          comments: 0,
-          shares: 1
+          text: "Phiên tòa giả định: \"Tổ chức sử dụng trái phép chất ma túy\" — diễn ra 8h30-11h30 Thứ Năm 03/12/2026 tại Phòng Thực hành Luật."
         },
         {
           id: "ngoaingu",
           pageName: "Đoàn - Hội khoa Ngoại Ngữ - HUB",
-          pageShort: "Đoàn Hội Khoa Ngoại Ngữ",
-          initials: "NN",
-          color: "#2b8a3e",
           pageUrl: "https://www.facebook.com/DoanHoikhoaNgoaiNguHUB",
           postUrl: "https://www.facebook.com/DoanHoikhoaNgoaiNguHUB/posts/pfbid02SYSWXpGoSj5mFVdefe5zom2Sg3MiHhnWwSEF3UUp1xiWZFHJytDG9bDK7er7wnppl",
           timeISO: "2026-11-29T15:15:00+07:00",
-          timeLabel: "Chủ Nhật, 29/11/2026 · 15:15",
           headline: "💛 HẸN NHAU MỘT NGÀY TRỞ VỀ – GẶP LẠI NHỮNG NGƯỜI BẠN NĂM ẤY",
-          text: "💛 HẸN NHAU MỘT NGÀY TRỞ VỀ – GẶP LẠI NHỮNG NGƯỜI BẠN NĂM ẤY\n\nCó những ngày, ta chỉ muốn quay lại một lần…\nQuay lại giảng đường, quay lại góc sân quen, quay lại những buổi chiều đầy nắng và tiếng cười của thời sinh viên.\n\n\"Ngày trở về 2026\" – ngày mà những cựu sinh viên Khoa Ngoại ngữ trở lại mái nhà HUB, trở lại với thầy cô, bạn bè và những ký ức chẳng thể nào quên.\n\n📍 Hội trường HUB, 56 Hoàng Diệu 2, Thủ Đức\n🗓 Sáng Chủ nhật, 30/11/2025\n\n— — — — — — — — — — — — — — —\n\nHẹn nhau một ngày trở về… để thấy rằng dù thời gian có trôi, Ngoại ngữ vẫn mãi là một phần thanh xuân của chúng ta.\n\n💌 Mời xem video để cùng sống lại những khoảnh khắc đáng nhớ tại \"Ngày trở về 2026\" nhé!\n\n#HUB #KhoangoainguHUB #Ngaytrove2026",
-          media: "1 video về “Ngày trở về 2026” (không có ảnh tĩnh riêng)",
-          mediaType: "video",
-          sharedNote: "Bài chia sẻ lại bài của Khoa Ngoại Ngữ - Trường Đại học Ngân hàng TP. Hồ Chí Minh, đăng Thứ Tư, 26/11/2026 · 09:24",
-          links: [],
-          likes: 1,
-          likesDetail: "",
-          comments: null,
-          shares: null
+          text: "💛 HẸN NHAU MỘT NGÀY TRỞ VỀ – GẶP LẠI NHỮNG NGƯỜI BẠN NĂM ẤY\n\nCó những ngày, ta chỉ muốn quay lại một lần…\nQuay lại giảng đường, quay lại góc sân quen, quay lại những buổi chiều đầy nắng và tiếng cười của thời sinh viên.\n\n\"Ngày trở về 2026\" – ngày mà những cựu sinh viên Khoa Ngoại ngữ trở lại mái nhà HUB, trở lại với thầy cô, bạn bè và những ký ức chẳng thể nào quên.\n\n📍 Hội trường HUB, 56 Hoàng Diệu 2, Thủ Đức\n🗓 Sáng Chủ nhật, 30/11/2025\n\n— — — — — — — — — — — — — — —\n\nHẹn nhau một ngày trở về… để thấy rằng dù thời gian có trôi, Ngoại ngữ vẫn mãi là một phần thanh xuân của chúng ta.\n\n💌 Mời xem video để cùng sống lại những khoảnh khắc đáng nhớ tại \"Ngày trở về 2026\" nhé!\n\n#HUB #KhoangoainguHUB #Ngaytrove2026"
         },
         {
           id: "khoangoaingu",
           pageName: "Khoa Ngoại Ngữ - Trường Đại học Ngân Hàng TP. HCM",
-          pageShort: "Khoa Ngoại Ngữ",
-          initials: "KN",
-          color: "#2b8a3e",
           pageUrl: "https://www.facebook.com/profile.php?id=61579988552448",
           postUrl: "https://www.facebook.com/reel/1487648626669921",
           timeISO: "2026-11-29T11:14:00+07:00",
-          timeLabel: "Chủ Nhật, 29/11/2026 · 11:14",
           headline: "NGÀY TRỞ VỀ – TIẾP NỐI NHỮNG CÂU CHUYỆN THANH XUÂN",
-          text: "NGÀY TRỞ VỀ – TIẾP NỐI NHỮNG CÂU CHUYỆN THANH XUÂN\n\nReel “Ngày Trở Về: Chia Sẻ Của Cựu Sinh Viên K34 Khoa Ngoại Ngữ HUB” (7:03) — chia sẻ từ chị Ngô Thiên Ân, cựu sinh viên khóa K34 Khoa Ngoại Ngữ, hướng tới ngày hội ngộ lúc 07:30 Chủ Nhật 06/12/2026.\n\nKHOA NGOẠI NGỮ: 20 NĂM – MỘT HÀNH TRÌNH, VẠN DẤU ẤN.\n\nTrang Khoa Ngoại Ngữ - Trường Đại học Ngân Hàng TP. HCM (1,5K người theo dõi) — trang mới được tìm thấy qua bài chia sẻ của Đoàn Hội Khoa Ngoại Ngữ và đã được nhấn Theo dõi.",
-          media: "1 video (reel 7:03) kèm bài",
-          mediaType: "video",
-          sharedNote: "Trang mới: tìm thấy qua bài chia sẻ của Đoàn Hội Khoa Ngoại Ngữ, đã nhấn Theo dõi.",
-          links: [],
-          likes: 27,
-          likesDetail: "Thích 14, Yêu thích 13",
-          comments: 3,
-          shares: 3
+          text: "NGÀY TRỞ VỀ – TIẾP NỐI NHỮNG CÂU CHUYỆN THANH XUÂN\n\nReel “Ngày Trở Về: Chia Sẻ Của Cựu Sinh Viên K34 Khoa Ngoại Ngữ HUB” (7:03) — chia sẻ từ chị Ngô Thiên Ân, cựu sinh viên khóa K34 Khoa Ngoại Ngữ, hướng tới ngày hội ngộ lúc 07:30 Chủ Nhật 06/12/2026.\n\nKHOA NGOẠI NGỮ: 20 NĂM – MỘT HÀNH TRÌNH, VẠN DẤU ẤN.\n\nTrang Khoa Ngoại Ngữ - Trường Đại học Ngân Hàng TP. HCM (1,5K người theo dõi) — trang mới được tìm thấy qua bài chia sẻ của Đoàn Hội Khoa Ngoại Ngữ và đã được nhấn Theo dõi."
+        },
+        {
+          id: "vobu",
+          pageName: "CLB Phát Thanh ĐH Ngân Hàng - VoBU",
+          pageUrl: "https://web.facebook.com/ClbPhatthanhDHNH",
+          postUrl: "https://www.facebook.com/ClbPhatthanhDHNH/posts/pfbid035sy6AWut5wG8jj9j8G1ixG3qL4KWu9kFNb5AbCNGKJZR4fVWmtBjB4vpo4oUQoNel",
+          timeISO: "2026-11-28T20:00:00+07:00",
+          headline: "[VoBU | NHẮC NHỞ CHECK MAIL KẾT QUẢ VÒNG 1 TUYỂN CTV V24: THE SOUND OF US]",
+          text: "🌟 Những thanh âm mới đang dần được gọi tên! Hiện tại, CLB Phát thanh đã gửi email thông báo kết quả vòng 1 đến địa chỉ email cá nhân của các bạn ứng viên.\n🌟 Các bạn hãy nhanh chóng kiểm tra hộp thư đến (Inbox), đồng thời đừng quên kiểm tra cả mục Thư rác (Spam/Junk) để không bỏ lỡ thông tin quan trọng nhé!\n🌟 Đặc biệt, hãy đọc kỹ nội dung email và thực hiện các hướng dẫn được đính kèm. Đừng quên phản hồi trong thời hạn quy định để không bỏ lỡ cơ hội trở thành một phần của đại gia đình Nhà Cam nha!\n🎙️ Một hành trình mới đang chờ những thanh âm phù hợp. Tụi mình rất mong được gặp các bạn trong chặng đường sắp tới!\nTHE SOUND OF US – EVERY VOICE, ONE STORY!\n------------------------------------------------------------\nTHÔNG TIN TUYỂN CTV V24\n🌱 Vòng 1 - SIGNAL: Điền CV (Từ ngày 13/11/2026 - ngày 27/11/2026)\n🌱 Vòng 2 - RESONANCE: Phỏng vấn (Ngày 29/11/2026)\nVị trí ứng tuyển:\n🔎 Ban Phát thanh\n🔎 Ban Truyền thông - Kỹ thuật\n🔎 Ban Sự kiện\n👥 Đối tượng tham gia: Toàn thể sinh viên Trường Đại học Ngân hàng TP.HCM.\n------------------------------------------------------------\nCÁCH THỨC THAM GIA\n- Thời gian mở link đăng ký: 20h00 ngày 13/11/2026 đến 23h59 ngày 27/11/2026.\n- Link đăng ký ứng tuyển CTV V24: https://forms.gle/KHLTW3P97fZxiuP2A\n- Tham khảo CV tại đây nhé: https://shorturl.at/2ysTQ\nNgoài ra, bạn cũng có thể tự tạo CV cho chính mình.\n------------------------------------------------------------\nTHÔNG TIN LIÊN HỆ\n📩 Email: clb.phatthanh@hub.edu.vn\n🌐 Fanpage: CLB Phát Thanh ĐH Ngân Hàng - VoBU\n🌟Trưởng BTC: Nguyễn Thị Mỹ Tiên\n📞SĐT: 0962296167"
         },
         {
           id: "ktkt",
           pageName: "Đoàn khoa Kế toán - Kiểm toán HUB",
-          pageShort: "Đoàn khoa Kế toán - Kiểm toán",
-          initials: "KK",
-          color: "#087f5b",
           pageUrl: "https://www.facebook.com/doankhoaketoankiemtoanhub",
           postUrl: "https://www.facebook.com/doankhoaketoankiemtoanhub/posts/pfbid0jNfrtgkMa41kWw5UnZgHycdwstzyDhWtCwhezeFakXLZs6aZRQNLwisRniVFPQXal",
           timeISO: "2026-11-28T13:00:00+07:00",
-          timeLabel: "Thứ Bảy, 28/11/2026 · 13:00",
           headline: "Hội diễn Văn nghệ Truyền thống Sinh viên HUB 2026 - \"Giao Miền\"",
-          text: "Hội diễn Văn nghệ Truyền thống Sinh viên HUB 2026 - \"Giao Miền\" (bản kiểm chứng trực tiếp).\nĐăng ký: 18/11-01/12/2026. Sơ loại: 13/12/2026. Training: 15-16/12/2026. Chung kết: 27/12/2026 tại Hội trường lớn, 56 Hoàng Diệu 2.\nCơ cấu giải thưởng: Giải Nhất 9.000.000 đồng; Giải Nhì 7.000.000 đồng; Giải Ba 5.000.000 đồng; 06 giải Khuyến khích 2.000.000 đồng/giải; 02 giải Tiết mục triển vọng 1.000.000 đồng/giải; Video yêu thích nhất 1.000.000 đồng; Đoàn văn nghệ yêu thích nhất 1.000.000 đồng; Cổ vũ 1.000.000 đồng.\nLiên hệ: Đ/C Lê Phạm Thanh Hà - 033.417.9986; email phongtraodoantruong@hub.edu.vn.",
-          media: "1 ảnh kèm bài",
-          links: [
-            { label: "Email: phongtraodoantruong@hub.edu.vn", href: "mailto:phongtraodoantruong@hub.edu.vn" }
-          ],
-          likes: 28,
-          likesDetail: "Yêu thích 21, Thích 7",
-          comments: 3,
-          shares: 2
+          text: "Hội diễn Văn nghệ Truyền thống Sinh viên HUB 2026 - \"Giao Miền\" (bản kiểm chứng trực tiếp).\nĐăng ký: 18/11-01/12/2026. Sơ loại: 13/12/2026. Training: 15-16/12/2026. Chung kết: 27/12/2026 tại Hội trường lớn, 56 Hoàng Diệu 2.\nCơ cấu giải thưởng: Giải Nhất 9.000.000 đồng; Giải Nhì 7.000.000 đồng; Giải Ba 5.000.000 đồng; 06 giải Khuyến khích 2.000.000 đồng/giải; 02 giải Tiết mục triển vọng 1.000.000 đồng/giải; Video yêu thích nhất 1.000.000 đồng; Đoàn văn nghệ yêu thích nhất 1.000.000 đồng; Cổ vũ 1.000.000 đồng.\nLiên hệ: Đ/C Lê Phạm Thanh Hà - 033.417.9986; email phongtraodoantruong@hub.edu.vn."
         },
         {
           id: "ibc",
           pageName: "International Banking Club - IBC HUB",
-          pageShort: "IBC HUB",
-          initials: "IBC",
-          color: "#364fc7",
           pageUrl: "https://www.facebook.com/CLBIBC",
           postUrl: "https://www.facebook.com/CLBIBC/posts/pfbid0PL8SwHbT5Q6Vp5iKWDWrSNhr7vh2ei67xzvEU66auwvxropWSNFB8vu2XP85b4XBl",
           timeISO: "2026-11-27T20:00:00+07:00",
-          timeLabel: "Thứ Sáu, 27/11/2026 · 20:00",
           headline: "[IBC - HTTT] KIS Content Creator Contest 2025",
-          text: "[IBC - HTTT] KIS Content Creator Contest 2025. Vòng 1: 01/09-30/09/2025; Vòng 2: 01/10-15/10/2025; Chung kết: 21/10/2025. Giải Nhất trị giá 30.000.000 VNĐ.",
-          media: "1 ảnh kèm bài",
-          sharedNote: "Ghi chú: tên thật của CLB là \"International Banking Club\" (CLB Ngân hàng Quốc tế), email ibc@hub.edu.vn — đang chờ xác nhận có đúng CLB cần theo dõi không.",
-          links: [],
-          likes: 54,
-          likesDetail: "Yêu thích 41, Thích 12",
-          comments: 14,
-          shares: null
+          text: "[IBC - HTTT] KIS Content Creator Contest 2025. Vòng 1: 01/09-30/09/2025; Vòng 2: 01/10-15/10/2025; Chung kết: 21/10/2025. Giải Nhất trị giá 30.000.000 VNĐ."
         },
         {
           id: "spy",
           pageName: "SPY - CLB Sinh viên Nghiên cứu Khoa học - HUB",
-          pageShort: "SPY - CLB NCKH HUB",
-          initials: "SPY",
-          color: "#7048e8",
           pageUrl: "https://www.facebook.com/spyclubhub",
           postUrl: "https://www.facebook.com/spyclubhub/posts/pfbid02w19jd96HkbjRST9eVdt43nizooNsxDQkYPWSLFrrvNwbxZmTKAWtVADV6n5dUQFTl",
           timeISO: "2026-11-26T19:00:00+07:00",
-          timeLabel: "Thứ Năm, 26/11/2026 · 19:00",
           headline: "[HTTT - SPY] Talkshow \"Co-Pilot Your Language\": Định hướng tương lai, lái trục ngoại ngữ",
-          text: "[HTTT - SPY] Talkshow \"Co-Pilot Your Language\": Định hướng tương lai, lái trục ngoại ngữ — diễn ra 08h00-11h30 tại Hội trường lớn, 56 Hoàng Diệu 2. Diễn giả: Thạc sĩ Nguyễn Văn Bình, Thạc sĩ Vũ Thị Hằng Nga, Thạc sĩ Nguyễn Mạnh Cường.",
-          media: "1 ảnh kèm bài",
-          links: [],
-          likes: 57,
-          likesDetail: "Yêu thích 41, Thích 15",
-          comments: 17,
-          shares: 4
+          text: "[HTTT - SPY] Talkshow \"Co-Pilot Your Language\": Định hướng tương lai, lái trục ngoại ngữ — diễn ra 08h00-11h30 tại Hội trường lớn, 56 Hoàng Diệu 2. Diễn giả: Thạc sĩ Nguyễn Văn Bình, Thạc sĩ Vũ Thị Hằng Nga, Thạc sĩ Nguyễn Mạnh Cường."
         },
         {
           id: "bongchuyen",
           pageName: "CLB Bóng Chuyền HUB",
-          pageShort: "CLB Bóng Chuyền HUB",
-          initials: "BC",
-          color: "#d6336c",
           pageUrl: "https://www.facebook.com/HUBvolleyball",
           postUrl: "https://www.facebook.com/HUBvolleyball/posts/pfbid02cTsLXfyK2JmTwjoo13mZDTZVpsMDgX3dTWpxpHDMKwodZwvKuvv2F2Mi7NmzJfE8l",
           timeISO: "2026-11-25T16:33:00+07:00",
-          timeLabel: "Thứ Tư, 25/11/2026 · 16:33",
           headline: "[RECAP GIẢI ROVT 2026] Đội tuyển bóng chuyền nữ HUB giành Á quân giải ROVT 2026",
-          text: "[RECAP GIẢI ROVT 2026] Đội tuyển bóng chuyền nữ HUB giành Á quân giải ROVT 2026 — bài recap hành trình thi đấu của đội tuyển bóng chuyền nữ HUB tại giải ROVT 2026.",
-          media: "2 ảnh kèm bài",
-          links: [],
-          likes: 37,
-          likesDetail: "Yêu thích 22, Thích 14",
-          comments: 1,
-          shares: null
+          text: "[RECAP GIẢI ROVT 2026] Đội tuyển bóng chuyền nữ HUB giành Á quân giải ROVT 2026 — bài recap hành trình thi đấu của đội tuyển bóng chuyền nữ HUB tại giải ROVT 2026."
         },
         {
           id: "nganhang",
           pageName: "Đoàn Khoa Ngân Hàng - Trường Đại học Ngân hàng TP. HCM",
-          pageShort: "Đoàn Khoa Ngân Hàng",
-          initials: "NH",
-          color: "#0b7285",
           pageUrl: "https://www.facebook.com/doankhoanganhang",
           postUrl: "https://www.facebook.com/doankhoanganhang/posts/pfbid0ABdBdVg73PMe8VGS8kcVs9enmTsVuqoddczca3FK4Tqmm7TpPE7ASKQFeTU4i1agl",
           timeISO: "2026-11-25T12:00:00+07:00",
-          timeLabel: "Thứ Tư, 25/11/2026 · 12:00",
           headline: "Trực bàn cuộc thi AIC 2026 - Tổng giải thưởng 60.000.000 VNĐ",
-          text: "Trực bàn cuộc thi AIC 2026 — tổng giải thưởng 60.000.000 VNĐ. Đăng ký tham gia tại https://aic2026hub.id.vn/",
-          media: "13 ảnh kèm bài",
-          links: [
-            { label: "Đăng ký AIC 2026", href: "https://aic2026hub.id.vn/" }
-          ],
-          likes: 49,
-          likesDetail: "",
-          comments: 16,
-          shares: 1
+          text: "Trực bàn cuộc thi AIC 2026 — tổng giải thưởng 60.000.000 VNĐ. Đăng ký tham gia tại https://aic2026hub.id.vn/"
+        },
+        {
+          id: "tuoitre",
+          pageName: "Tuổi trẻ HUB - Tình nguyện vì cộng đồng",
+          pageUrl: "https://www.facebook.com/tuoitre.hub",
+          postUrl: "https://www.facebook.com/tuoitre.hub/posts/pfbid0VPEqDdRmwutbTzvUrvMv6hm54v6JLMVbLUfyt1JXZmGJmD8Ka6PemGr8Suhb3nJNl",
+          timeISO: "2026-07-31T18:19:00+07:00",
+          headline: "[MÙA HÈ XANH 2026] – LỜI TRI ÂN SÂU SẮC GỬI ĐẾN QUÝ THẦY CÔ, CÁC ĐƠN VỊ ĐỒNG HÀNH VÀ NHÀ TÀI TRỢ ✨",
+          text: "[MÙA HÈ XANH 2026] – LỜI TRI ÂN SÂU SẮC GỬI ĐẾN QUÝ THẦY CÔ, CÁC ĐƠN VỊ ĐỒNG HÀNH VÀ NHÀ TÀI TRỢ ✨\n“Mang yêu thương đi tô màu đất nước\nĐem sức trẻ sưởi ấm tâm hồn thơ\nNhìn nụ cười trên môi em rạng rỡ\nLòng chiến sĩ chảy dòng máu sục sôi.”\n🍃\nCác bạn ơi, những ngày hè rực rỡ của Chiến dịch Tình nguyện Mùa hè Xanh HUB 2026 đã chính thức đi đến chặng cuối cùng, khép lại một hành trình thật đẹp, thật ý nghĩa, để lại trong tim mỗi chiến sĩ bao cảm xúc khó quên. 💖\nĐể làm nên một mùa chiến dịch thành công rực rỡ và trọn vẹn đến phút cuối cùng, Ban Chỉ huy xin được gửi lời cảm ơn chân thành và sâu sắc nhất đến tất cả những người đã luôn đồng hành và dõi theo chúng mình trên từng bước đường. 📢\nBan Chỉ huy xin được trân trọng vinh danh và gửi lời cảm ơn chân thành đến:\n✅ Quý Doanh nghiệp và Đối tác: Đã tài trợ nguồn lực, vật tư quyết định để chúng tôi hoàn thành xuất sắc nhiệm vụ; đặc biệt là Công ty Cổ phần Thương mại - Dịch vụ 3 Miền – Đơn vị tài trợ Kim Cương, cùng Công ty TNHH MTV Thương hiệu Tài Đức – Đơn vị tài trợ Vàng đã luôn sát cánh và tiếp thêm sức mạnh cho các chiến sĩ trên hành trình tình nguyện.\n✅ Quý Nhà tài trợ và Mạnh thường quân: Đã sẻ chia những suất học bổng, phần quà nghĩa tình, mang lại niềm vui và động lực to lớn cho các em nhỏ và bà con tại địa phương.\n✅ Quý Thầy Cô và Cựu sinh viên HUB: Hậu phương vững chắc luôn theo sát, truyền lửa và tiếp sức để các chiến sĩ thêm vững tin bước tiếp trên chặng đường tình nguyện.\n🔔 Chiến dịch Tình nguyện Mùa hè Xanh HUB 2026 đã sắp khép lại, nhưng những giá trị yêu thương được kiến tạo sẽ còn mãi lan tỏa, trở thành nguồn cảm hứng để tuổi trẻ HUB tiếp tục viết nên những mùa hè thật xanh – thật đẹp – thật ý nghĩa trong tương lai.\n———————————————————\n📎 Mọi thắc mắc xin vui lòng liên hệ:\n📩 Email: hoisinhvien@hub.edu.vn.\n☎️ Đ/c Nguyễn Phúc Nhật Giang - Chỉ huy Trưởng Chiến dịch (SÐT: 0948.014.859).\n☎️ Đ/c Trần Trọng Thái - Chỉ huy Phó Chiến dịch (SĐT: 0387.833.167).\n☎️ Đ/c Ngô Thị Kiều Vy - Chỉ huy Phó Chiến dịch (SĐT: 0817.080.379).\n#YOUTHHUB #HSVHUB #MUAHEXANHHUB2026\n(Ban Chỉ huy Chiến dịch Mùa hè Xanh HUB 2026)"
         },
         {
           id: "kytucxa",
           pageName: "Ký túc xá Đại học Ngân hàng TP. HCM",
-          pageShort: "Ký túc xá HUB",
-          initials: "KTX",
-          color: "#868e96",
           pageUrl: "https://www.facebook.com/kytucxahub",
           postUrl: "https://www.facebook.com/kytucxahub/posts/pfbid0PYUDCBsyz7GCAthKXzrgLoep68fJerdkcxUQmamAv1N2iVAW8QrCdHp3XWqpf7JYl",
           timeISO: "2024-01-28T16:00:00+07:00",
-          timeLabel: "Chủ Nhật, 28/01/2024 · 16:00",
           headline: "Phát động Liên hoan Xuân Ký túc xá HUB - Đêm hội vui Tết Giáp Thìn 2024",
-          text: "Phát động Liên hoan Xuân Ký túc xá HUB - Đêm hội vui Tết Giáp Thìn 2024, diễn ra ngày 01/02/2024. Đây là bài đăng mới nhất của trang; trang dường như đã ngừng đăng từ đầu năm 2024.",
-          media: "1 ảnh kèm bài",
-          links: [],
-          likes: 23,
-          likesDetail: "",
-          comments: 1,
-          shares: null
+          text: "Phát động Liên hoan Xuân Ký túc xá HUB - Đêm hội vui Tết Giáp Thìn 2024, diễn ra ngày 01/02/2024. Đây là bài đăng mới nhất của trang; trang dường như đã ngừng đăng từ đầu năm 2024."
         }
       ];
 
-      var state = { page: "all", query: "", sort: "newest" };
-      var feed = document.getElementById("feed");
-      var chipsBox = document.getElementById("pageChips");
+      var SECTIONS = [
+        {
+          key: "muc1",
+          name: "Mục I",
+          desc: "Chấp hành pháp luật, nội quy, quy chế tại Trường · 0–25 điểm",
+          posts: []
+        },
+        {
+          key: "muc2",
+          name: "Mục II",
+          desc: "Học tập, thi học thuật, hội thảo, nghiên cứu khoa học · 0–20 điểm",
+          posts: [
+            { id: "spy", note: "Mục II · Tham dự chuyên đề +4" },
+            { id: "luatkinhte", note: "Mục II · Tham gia +5 / tham dự +4" },
+            { id: "ibc", note: "Mục II · Cuộc thi học thuật, cấp tỉnh trở lên +10" },
+            { id: "nganhang", note: "Mục II · Cuộc thi học thuật: cấp Khoa +4 / cấp Trường +5" }
+          ]
+        },
+        {
+          key: "muc3",
+          name: "Mục III",
+          desc: "Chính trị – xã hội, văn hóa, văn nghệ, thể thao · 0–20 điểm",
+          posts: [
+            { id: "missmister", note: "Mục III · Tham gia +5 / cổ vũ +4" },
+            { id: "saigonisb", note: "Mục III · Tham gia +5 / cổ vũ +4" },
+            { id: "guitar", note: "Mục III · Tham gia +5 / cổ vũ +4" },
+            { id: "bee", note: "Mục III · Tham gia trực tiếp +5" },
+            { id: "htttql", note: "Mục III · Tham gia +5" },
+            { id: "ngoaingu", note: "Mục III · Tham gia +5" },
+            { id: "khoangoaingu", note: "Mục III · Tham gia +5" },
+            { id: "ktkt", note: "Mục III · Tham gia +5 / cổ vũ +4" },
+            { id: "bongchuyen", note: "Mục III · Tham gia +5 / cổ vũ +4" },
+            { id: "kytucxa", note: "Mục III · Tham gia +5" }
+          ]
+        },
+        {
+          key: "muc4",
+          name: "Mục IV",
+          desc: "Trách nhiệm công dân trong quan hệ cộng đồng · 0–15 điểm",
+          posts: [
+            { id: "tuoitre", note: "Mục IV · Mùa hè xanh: toàn chiến dịch +10 / 01 buổi +4" }
+          ]
+        },
+        {
+          key: "muc5",
+          name: "Mục V",
+          desc: "Cán bộ lớp, Đoàn, Hội, CLB và thành tích · 0–20 điểm",
+          posts: [
+            { id: "vobu", note: "Mục V · Cộng tác viên +5" }
+          ]
+        },
+        {
+          key: "canxacdinh",
+          name: "Cần bạn xác định",
+          desc: "Bài chưa chắc chắn thuộc mục nào",
+          posts: [
+            { id: "tuyensinh", note: "Chưa rõ có tính là hoạt động thuộc mục điểm nào" },
+            { id: "phaply", note: "Chưa rõ là tham dự chuyên đề (Mục II) hay chỉ là bài học đăng trên trang" },
+            { id: "ktqt", note: "Chưa rõ là chuyên đề học thuật (Mục II) hay hoạt động văn hóa (Mục III)" }
+          ]
+        }
+      ];
+
+      var byId = {};
+      POSTS.forEach(function (p) { byId[p.id] = p; });
 
       function esc(s) {
         return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
                 .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
       }
 
-      function relativeTime(iso) {
-        var diffMs = FETCHED_AT - new Date(iso);
-        var mins = Math.floor(diffMs / 60000);
-        if (mins < 60) return mins + " phút trước";
-        var hours = Math.floor(mins / 60);
-        if (hours < 24) return hours + " giờ trước";
-        var days = Math.floor(hours / 24);
-        return days + " ngày trước";
+      function isLong(text) {
+        return text.length > 340 || text.split("\n").length > 6;
       }
 
-      function heartIcon() {
-        return '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
-      }
-      function commentIcon() {
-        return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
-      }
-      function shareIcon() {
-        return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg>';
-      }
-      function imageIcon() {
-        return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>';
-      }
-      function videoIcon() {
-        return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>';
-      }
-      function extIcon() {
-        return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>';
-      }
-
-      function cardHTML(p) {
-        var likesNote = p.likesDetail ? ' <span class="muted">(' + esc(p.likesDetail) + ")</span>" : "";
-        var linksRow = "";
-        if (p.links && p.links.length) {
-          linksRow = '<div class="post-links"><span class="post-links-label">Liên kết trong bài:</span>' +
-            p.links.map(function (l) {
-              return '<a class="btn btn-ghost btn-sm" href="' + l.href + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + "</a>";
-            }).join("") + "</div>";
+      function bodyHTML(p, uid) {
+        var long = isLong(p.text);
+        var html = '<p class="body-text' + (long ? " clamp" : "") + '" id="body-' + uid + '">' + esc(p.text) + "</p>";
+        if (long) {
+          html += '<button type="button" class="toggle" data-toggle="' + uid + '" aria-expanded="false" aria-controls="body-' + uid + '">Xem thêm</button>';
         }
-        var commentsStat = p.comments === null
-          ? '<span class="stat">' + commentIcon() + '<span class="muted">Bình luận: không hiển thị</span></span>'
-          : '<span class="stat">' + commentIcon() + "<b>" + p.comments + "</b> bình luận</span>";
-        var sharesStat = p.shares === null
-          ? '<span class="stat">' + shareIcon() + '<span class="muted">Chia sẻ: không hiển thị</span></span>'
-          : '<span class="stat">' + shareIcon() + "<b>" + p.shares + "</b> chia sẻ</span>";
-        return '' +
-        '<article class="card" data-id="' + p.id + '">' +
-          '<div class="card-head">' +
-            '<div class="avatar" style="background:' + p.color + '" aria-hidden="true">' + esc(p.initials) + "</div>" +
-            '<div class="who">' +
-              '<div class="name"><a href="' + p.pageUrl + '" target="_blank" rel="noopener noreferrer">' + esc(p.pageName) + "</a></div>" +
-              '<div class="when"><span>' + esc(relativeTime(p.timeISO)) + " · " + esc(p.timeLabel) + '</span><span class="badge">Bài mới nhất</span></div>' +
-            "</div>" +
-          "</div>" +
-          '<h2 class="headline">' + esc(p.headline) + "</h2>" +
-          '<p class="body-text clamp" id="body-' + p.id + '">' + esc(p.text) + "</p>" +
-          '<button type="button" class="toggle" data-toggle="' + p.id + '" aria-expanded="false" aria-controls="body-' + p.id + '">Xem thêm</button>' +
-          (p.media ? '<div><span class="media-note">' + (p.mediaType === "video" ? videoIcon() : imageIcon()) + esc(p.media) + "</span></div>" : "") +
-          (p.sharedNote ? '<div><span class="media-note">' + shareIcon() + esc(p.sharedNote) + "</span></div>" : "") +
-          linksRow +
-          '<div class="stats">' +
-            '<span class="stat">' + heartIcon() + "<b>" + p.likes + "</b> lượt thích / cảm xúc" + likesNote + "</span>" +
-            commentsStat +
-            sharesStat +
-          "</div>" +
-          '<div class="actions">' +
-            '<a class="btn btn-primary" href="' + p.postUrl + '" target="_blank" rel="noopener noreferrer">Xem bài trên Facebook ' + extIcon() + "</a>" +
-            '<a class="btn btn-ghost" href="' + p.pageUrl + '" target="_blank" rel="noopener noreferrer">Tới trang Facebook</a>' +
-          "</div>" +
+        return html;
+      }
+
+      function newsPostHTML(p) {
+        return '<article class="post">' +
+          '<div class="page-name"><a href="' + p.pageUrl + '" target="_blank" rel="noopener noreferrer">' + esc(p.pageName) + "</a></div>" +
+          bodyHTML(p, "news-" + p.id) +
+          '<p class="to-post"><a href="' + p.postUrl + '" target="_blank" rel="noopener noreferrer">đến bài đăng</a></p>' +
         "</article>";
       }
 
-      function buildChips() {
-        var pages = [{ id: "all", name: "Tất cả các trang", color: "" }];
-        POSTS.forEach(function (p) { pages.push({ id: p.id, name: p.pageShort, color: p.color }); });
-        chipsBox.innerHTML = pages.map(function (pg) {
-          var dot = pg.color ? '<span class="cdot" style="background:' + pg.color + '" aria-hidden="true"></span>' : "";
-          return '<button type="button" class="chip" data-page="' + pg.id + '" aria-pressed="' + (state.page === pg.id) + '">' + dot + esc(pg.name) + "</button>";
-        }).join("");
-        chipsBox.querySelectorAll(".chip").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            state.page = btn.getAttribute("data-page");
-            chipsBox.querySelectorAll(".chip").forEach(function (b) {
-              b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-            });
-            render();
-          });
-        });
+      function sectionPostHTML(p, note) {
+        return '<article class="post">' +
+          '<h3 class="post-title">' + esc(p.headline) + "</h3>" +
+          '<p class="rule-note">' + esc(note) + "</p>" +
+          bodyHTML(p, "drl-" + p.id) +
+          '<p class="to-post"><a href="' + p.pageUrl + '" target="_blank" rel="noopener noreferrer">' + esc(p.pageName) + '</a> · <a href="' + p.postUrl + '" target="_blank" rel="noopener noreferrer">đến bài đăng</a></p>' +
+        "</article>";
       }
 
-      function render() {
-        var list = POSTS.filter(function (p) {
-          if (state.page !== "all" && p.id !== state.page) return false;
-          if (state.query) {
-            var hay = (p.pageName + " " + p.headline + " " + p.text).toLowerCase();
-            if (hay.indexOf(state.query) === -1) return false;
-          }
-          return true;
-        });
-        list.sort(function (a, b) {
-          if (state.sort === "likes") return b.likes - a.likes;
-          if (state.sort === "comments") return (b.comments || 0) - (a.comments || 0);
-          return new Date(b.timeISO) - new Date(a.timeISO);
-        });
-        if (!list.length) {
-          feed.innerHTML = '<div class="empty"><strong>Không thấy bài nào khớp</strong>Thử bỏ bớt từ khóa hoặc chọn “Tất cả các trang”.</div>';
-          return;
+      /* ---- Render: Những tin mới nhất ---- */
+      var sorted = POSTS.slice().sort(function (a, b) {
+        return new Date(b.timeISO) - new Date(a.timeISO);
+      });
+      document.getElementById("view-news").innerHTML = sorted.map(newsPostHTML).join("");
+
+      /* ---- Render: danh sách mục ĐRL ---- */
+      var drlList = document.getElementById("drl-list");
+      drlList.innerHTML = SECTIONS.map(function (s) {
+        var count = s.posts.length ? s.posts.length + " bài" : "0 bài";
+        return '<button type="button" class="section-row" data-section="' + s.key + '">' +
+          '<span class="section-main"><span class="section-name">' + esc(s.name) + '</span>' +
+          '<span class="section-desc">' + esc(s.desc) + '</span></span>' +
+          '<span class="section-count">' + count + "</span>" +
+        "</button>";
+      }).join("");
+
+      /* ---- Render: trang riêng của một mục ---- */
+      var drlDetail = document.getElementById("drl-detail");
+      function openSection(key) {
+        var s = null;
+        SECTIONS.forEach(function (x) { if (x.key === key) s = x; });
+        if (!s) return;
+        var html = '<button type="button" class="back" id="backBtn">← Tất cả các mục</button>' +
+          '<h2 class="section-head">' + esc(s.name) + "</h2>" +
+          '<p class="section-sub">' + esc(s.desc) + "</p>";
+        if (!s.posts.length) {
+          html += '<div class="none-note">Chưa có bài nào thuộc mục này.</div>';
+        } else {
+          var items = s.posts.map(function (entry) { return { post: byId[entry.id], note: entry.note }; });
+          items.sort(function (a, b) { return new Date(b.post.timeISO) - new Date(a.post.timeISO); });
+          html += items.map(function (it) { return sectionPostHTML(it.post, it.note); }).join("");
         }
-        feed.innerHTML = list.map(cardHTML).join("");
-        feed.querySelectorAll("[data-toggle]").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            var body = document.getElementById("body-" + btn.getAttribute("data-toggle"));
-            var open = body.classList.toggle("clamp") === false;
-            btn.textContent = open ? "Thu gọn" : "Xem thêm";
-            btn.setAttribute("aria-expanded", open ? "true" : "false");
-          });
+        drlDetail.innerHTML = html;
+        drlList.hidden = true;
+        drlDetail.hidden = false;
+        document.getElementById("backBtn").addEventListener("click", function () {
+          drlDetail.hidden = true;
+          drlList.hidden = false;
+          window.scrollTo(0, 0);
         });
+        window.scrollTo(0, 0);
       }
 
-      document.getElementById("searchInput").addEventListener("input", function (e) {
-        state.query = e.target.value.trim().toLowerCase();
-        render();
-      });
-      document.getElementById("sortSelect").addEventListener("change", function (e) {
-        state.sort = e.target.value;
-        render();
+      drlList.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-section]");
+        if (btn) openSection(btn.getAttribute("data-section"));
       });
 
-      buildChips();
-      render();
+      /* ---- Tabs ---- */
+      var tabNews = document.getElementById("tab-news");
+      var tabDrl = document.getElementById("tab-drl");
+      var viewNews = document.getElementById("view-news");
+      var viewDrl = document.getElementById("view-drl");
+      function showTab(which) {
+        var news = which === "news";
+        tabNews.setAttribute("aria-selected", news ? "true" : "false");
+        tabDrl.setAttribute("aria-selected", news ? "false" : "true");
+        viewNews.hidden = !news;
+        viewDrl.hidden = news;
+        window.scrollTo(0, 0);
+      }
+      tabNews.addEventListener("click", function () { showTab("news"); });
+      tabDrl.addEventListener("click", function () { showTab("drl"); });
+
+      /* ---- Xem thêm / Thu gọn ---- */
+      document.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-toggle]");
+        if (!btn) return;
+        var body = document.getElementById("body-" + btn.getAttribute("data-toggle"));
+        if (!body) return;
+        var expanded = btn.getAttribute("aria-expanded") === "true";
+        if (expanded) {
+          body.classList.add("clamp");
+          btn.setAttribute("aria-expanded", "false");
+          btn.textContent = "Xem thêm";
+        } else {
+          body.classList.remove("clamp");
+          btn.setAttribute("aria-expanded", "true");
+          btn.textContent = "Thu gọn";
+        }
+      });
     </script>
   </body>
 </html>
