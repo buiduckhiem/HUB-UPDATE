@@ -173,6 +173,24 @@
       .to-post a.post-link:hover { color: var(--accent-strong); text-decoration: none; }
       .to-post a.post-link:hover svg { transform: translate(2px, -2px); }
 
+      /* ---- Nhãn ngày & dải phân cách trong tab tin mới ---- */
+      .today-label {
+        margin: 0 2px 12px;
+        color: var(--ink-3);
+        font-size: .8rem;
+        letter-spacing: .08em;
+      }
+      .day-divider {
+        display: flex; align-items: center; gap: 14px;
+        margin: 2px 2px 22px;
+        color: var(--ink-3);
+        font-size: .8rem;
+        letter-spacing: .08em;
+      }
+      .day-divider::before, .day-divider::after {
+        content: ""; flex: 1; height: 1px; background: var(--line);
+      }
+
       /* ---- Section list (ĐRL) ---- */
       .section-row {
         display: flex; align-items: center; gap: 14px; width: 100%;
@@ -216,6 +234,9 @@
       .back:hover { border-color: var(--accent); transform: translateY(-1px); box-shadow: var(--shadow-lift); }
       .back:active { transform: scale(.97); }
       .section-head { margin: 12px 0 14px; font-size: 1.25rem; font-weight: 700; }
+      .note-text {
+        margin: 8px 0 0; font-size: .97rem; overflow-wrap: anywhere;
+      }
       .none-note {
         padding: 20px 22px; color: var(--ink-2);
         background: var(--glass);
@@ -438,6 +459,7 @@
           pageUrl: "https://www.facebook.com/spyclubhub",
           postUrl: "https://www.facebook.com/spyclubhub/posts/pfbid0CtLnpnztvqefGtsmTPx5yh24D7ULyZ2b6rfmX2tc6JEaCcPJ4cNuNGLRYJQ1ewdXl",
           timeISO: "2026-12-03T07:00:00+07:00",
+          isNew: true,
           headline: "[VIỆN NCKH&CNNH x SPY] | NHÌN LẠI BUỔI SINH HOẠT – KẾT NỐI THẾ HỆ, ĐỊNH HƯỚNG HÀNH TRÌNH MỚI",
           text: "[VIỆN NCKH&CNNH x SPY] | NHÌN LẠI BUỔI SINH HOẠT – KẾT NỐI THẾ HỆ, ĐỊNH HƯỚNG HÀNH TRÌNH MỚI\n---------\n📌 Buổi sinh hoạt CLB SPY đã diễn ra với những nội dung thiết thực, mang đến cơ hội để các thành viên cùng tìm hiểu về quy định hoạt động, định hướng phát triển và kết nối với những người bạn đồng hành trong chặng đường sắp tới.\n🌱 NỘI QUY – XÂY DỰNG TINH THẦN TRÁCH NHIỆM\nCác thành viên được phổ biến những nội quy và quy định chung của CLB. Đây là cơ sở để mỗi cá nhân hiểu rõ vai trò, trách nhiệm của mình, đồng thời góp phần xây dựng môi trường hoạt động nghiêm túc, chuyên nghiệp và đoàn kết.\n🎯 ĐỊNH HƯỚNG NĂM – CÙNG HƯỚNG ĐẾN MỤC TIÊU MỚI\nBuổi sinh hoạt cũng là dịp để CLB chia sẻ định hướng và mục tiêu trong năm, giúp các thành viên có cái nhìn tổng quan về kế hoạch hoạt động sắp tới. Qua đó, mỗi cá nhân có thể chủ động chuẩn bị tinh thần, phát huy năng lực và cùng đóng góp vào sự phát triển chung của SPY.\n🤝 LÀM QUEN GEN MỚI – GEN CŨ, GẮN KẾT ĐỂ ĐỒNG HÀNH\nMột trong những nội dung ý nghĩa của buổi sinh hoạt chính là cơ hội giao lưu giữa các thành viên gen mới và gen cũ. Đây không chỉ là dịp để mọi người làm quen, chia sẻ mà còn giúp các thành viên mới hòa nhập, học hỏi kinh nghiệm từ những người đi trước, tạo nên sự gắn kết giữa các thế hệ trong CLB.\n✨ Buổi sinh hoạt khép lại, mở ra một hành trình mới với nhiều kỳ vọng và cơ hội phía trước. Mong rằng mỗi thành viên sẽ luôn giữ vững tinh thần học hỏi, trách nhiệm và nhiệt huyết để cùng SPY tạo nên những dấu ấn đáng nhớ trong thời gian tới!\n---------\n📞 MỌI THẮC MẮC XIN VUI LÒNG LIÊN HỆ:\nLiên hệ: 0365902712\nMail: spyclub.hub@gmail.com\nPage: SPY - Sinh viên Nghiên cứu Khoa học – HUB\n---------\n| SPY - Trang tin tức duy nhất & sớm nhất từ Viện NCKH & CNNH |"
         },
@@ -683,7 +705,24 @@
         { key: "muc3", name: "Mục III", posts: ["bee", "saigonisb-logistics"] },
         { key: "muc4", name: "Mục IV", posts: ["ctxh", "xtn2027"] },
         { key: "muc5", name: "Mục V", posts: ["danca", "saigonisb", "sara"] },
-        { key: "canxacdinh", name: "Cần bạn xác định", posts: ["qtkd", "yfc", "vocotruyen"] }
+        { key: "canxacdinh", name: "Cần bạn xác định", posts: ["qtkd", "yfc", "vocotruyen"] },
+        { key: "chuy", name: "Chú ý", posts: [], isNotes: true }
+      ];
+
+      /* Mục "Chú ý": mỗi ca quét mới nhớ cập nhật/xóa các lưu ý đã hết hạn trong NOTES này. */
+      var NOTES = [
+        {
+          title: "Form SARA/ESC CTV Gen 2 đóng 19:00 hôm nay 03/12",
+          text: "Form đã kiểm tra lúc 08:30 sáng nay vẫn còn mở. Vòng 1 đến 19:00 hôm nay 03/12.",
+          link: "https://forms.gle/QB5yu3D2VWqon7zF9",
+          postLink: "https://www.facebook.com/clb.sara.hub/posts/pfbid0XVfXeXQSAfH1WyEjHPqA2rx4ccbMYpeaXFrxTA9BLG3fgJbxFDCDxSoYt9AjDD5Ml"
+        },
+        {
+          title: "Form Speaking Corner (ABU) đóng 21:00 hôm nay 03/12",
+          text: "Form đã kiểm tra lúc 08:28 sáng nay vẫn còn mở, có thể đóng sớm khi đủ số lượng. Buổi Speaking Corner diễn ra 13:30 thứ Bảy 05/12/2026.",
+          link: "https://forms.gle/RZfuZftWnjPJ9rga7",
+          postLink: "https://www.facebook.com/permalink.php?story_fbid=pfbid02gYCZniVohEzywjEHj9mmWW97aZxHhRdCdnAbbwPF4KaVfDjrov2ktYRB6eVAPr8Ul&id=61595605139198"
+        }
       ];
 
       var byId = {};
@@ -704,7 +743,8 @@
         muc3: "<svg " + SVG_ATTRS + '><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4.5A1.5 1.5 0 0 0 3 6.5C3 8.4 4.6 10 6.5 10H7"/><path d="M17 5h2.5A1.5 1.5 0 0 1 21 6.5C21 8.4 19.4 10 17.5 10H17"/></svg>',
         muc4: "<svg " + SVG_ATTRS + '><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7z"/></svg>',
         muc5: "<svg " + SVG_ATTRS + '><circle cx="12" cy="9" r="6"/><path d="M8.6 14 7 22l5-2.8L17 22l-1.6-8"/></svg>',
-        canxacdinh: "<svg " + SVG_ATTRS + '><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.6-3 4"/><path d="M12 17h.01"/></svg>'
+        canxacdinh: "<svg " + SVG_ATTRS + '><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.6-3 4"/><path d="M12 17h.01"/></svg>',
+        chuy: "<svg " + SVG_ATTRS + '><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>'
       };
 
       function bodyHTML(p, uid) {
@@ -746,18 +786,47 @@
         "</article>";
       }
 
+      function noteHTML(n) {
+        var html = '<article class="post">' +
+          '<h3 class="post-title">' + esc(n.title) + "</h3>" +
+          '<p class="note-text">' + esc(n.text) + "</p>";
+        if (n.link) {
+          html += '<p class="to-post"><a class="post-link" href="' + n.link + '" target="_blank" rel="noopener noreferrer">Đăng kí ngay' + ARROW_OUT + "</a>";
+          if (n.postLink) {
+            html += ' · <a class="post-link" href="' + n.postLink + '" target="_blank" rel="noopener noreferrer">Đến bài đăng' + ARROW_OUT + "</a>";
+          }
+          html += "</p>";
+        }
+        html += "</article>";
+        return html;
+      }
+
       /* ---- Render: Những tin mới nhất ---- */
+      /* Nhóm "Hôm nay" = các bài có cờ isNew: true, tức là các bài đăng đúng
+         ngày cập nhật (bài đăng hôm trước không tính, dù mới quét được).
+         Mỗi lần quét mới: đặt isNew: true chỉ cho bài đăng đúng ngày cập nhật
+         và gỡ cờ isNew khỏi các bài còn lại. */
       var sorted = POSTS.slice().sort(function (a, b) {
         return new Date(b.timeISO) - new Date(a.timeISO);
       });
+      var todayPosts = sorted.filter(function (p) { return p.isNew; });
+      var olderPosts = sorted.filter(function (p) { return !p.isNew; });
+      var newsHTML = "";
+      if (todayPosts.length) {
+        newsHTML += '<p class="today-label">Hôm nay</p>' + todayPosts.map(newsPostHTML).join("");
+        if (olderPosts.length) {
+          newsHTML += '<div class="day-divider" role="separator"><span>Trước đó</span></div>';
+        }
+      }
+      newsHTML += olderPosts.map(newsPostHTML).join("");
       var viewNewsEl = document.getElementById("view-news");
-      viewNewsEl.innerHTML = sorted.map(newsPostHTML).join("");
+      viewNewsEl.innerHTML = newsHTML;
       fitClamps(viewNewsEl);
 
       /* ---- Render: danh sách mục ĐRL ---- */
       var drlList = document.getElementById("drl-list");
       drlList.innerHTML = SECTIONS.map(function (s) {
-        var count = s.posts.length ? s.posts.length + " bài" : "0 bài";
+        var count = s.isNotes ? NOTES.length + " lưu ý" : (s.posts.length ? s.posts.length + " bài" : "0 bài");
         return '<button type="button" class="section-row" data-section="' + s.key + '">' +
           '<span class="section-icon" aria-hidden="true">' + (SECTION_ICONS[s.key] || "") + "</span>" +
           '<span class="section-main"><span class="section-name">' + esc(s.name) + '</span></span>' +
@@ -774,7 +843,13 @@
         if (!s) return;
         var html = '<button type="button" class="back" id="backBtn">← Tất cả các mục</button>' +
           '<h2 class="section-head">' + esc(s.name) + "</h2>";
-        if (!s.posts.length) {
+        if (s.isNotes) {
+          if (!NOTES.length) {
+            html += '<div class="none-note">Chưa có lưu ý nào.</div>';
+          } else {
+            html += NOTES.map(noteHTML).join("");
+          }
+        } else if (!s.posts.length) {
           html += '<div class="none-note">Chưa có bài nào thuộc mục này.</div>';
         } else {
           var items = s.posts.map(function (id) { return byId[id]; });
