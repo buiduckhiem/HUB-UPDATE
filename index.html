@@ -259,11 +259,10 @@
         backdrop-filter: blur(16px) saturate(1.4);
         border: 1px solid var(--glass-border);
         box-shadow: var(--shadow-lift);
-        opacity: 0; visibility: hidden; pointer-events: none;
         transform: translateY(12px);
-        transition: opacity .3s ease, visibility .3s ease, transform .3s ease, color .25s ease;
+        transition: transform .3s ease, color .25s ease;
       }
-      .to-top.show { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+      .to-top.show { transform: translateY(0); }
       .to-top:hover { transform: translateY(-3px); color: var(--accent-strong); }
       .to-top:active { transform: translateY(0) scale(.93); }
       .to-top svg { width: 24px; height: 24px; }
@@ -312,7 +311,7 @@
 
     </main>
 
-    <button type="button" class="to-top" id="toTopBtn" aria-label="Quay về đầu trang">
+    <button type="button" class="to-top" id="toTopBtn" aria-label="Quay về đầu trang" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
     </button>
 
@@ -365,7 +364,7 @@
           postUrl: "https://www.facebook.com/tuyengiao.hub/posts/pfbid027LcGUyvtCZfe2ESdiM4VrCBHkn77CWh4Umgrb5vHVRmVTWqdqKHJwVBihdye82tyl",
           timeISO: "2026-12-04T09:24:00+07:00",
           isNew: true,
-          headline: "[ĐTN_HUB] THÔNG BÁO ĐĂNG KÝ THAM DỰ LỄ TRAO GIẢI HỘI THI \"TẦM NHÌN XUYÊN THẾ KỶ\" LẦN THỨ 13 – NĂM 2026",
+          headline: "THÔNG BAO ĐĂNG KÝ THAM DỰ LỄ TRAO GIẢI HỘI THI \"TẦM NHÌN XUYÊN THẾ KỈ\" LẦN THỨ 13 - NĂM 2026",
           text: "[ĐTN_HUB] THÔNG BÁO ĐĂNG KÝ THAM DỰ LỄ TRAO GIẢI HỘI THI \"TẦM NHÌN XUYÊN THẾ KỶ\" LẦN THỨ 13 – NĂM 2026\n🎉 Nhằm ghi nhận và chúc mừng những thành tích nổi bật tại Hội thi Olympic các môn Khoa học Mác – Lênin, Tư tưởng Hồ Chí Minh với chủ đề \"Tầm nhìn xuyên thế kỷ\" lần thứ 13 – Năm 2026 Đoàn Thanh niên – Hội Sinh viên Trường Đại học Ngân hàng TP. Hồ Chí Minh thông báo đăng ký tham dự Lễ trao giải của Hội thi.\n💙 Đây là dịp để đoàn viên, thanh niên, sinh viên HUB cùng tham dự, chúc mừng các cá nhân, tập thể đạt thành tích xuất sắc và lan tỏa tinh thần học tập, rèn luyện, tìm hiểu các môn khoa học Mác – Lênin và Tư tưởng Hồ Chí Minh.\n📌 THÔNG TIN CHƯƠNG TRÌNH\n⏰ Thời gian: 17g30, Chủ nhật, ngày 06/12/2026.\n📍 Địa điểm: Hội trường Trần Chí Đạo – Đại học Quốc gia TP. Hồ Chí Minh (Nhà Điều hành ĐHQG-HCM, phường Linh Xuân, TP. Hồ Chí Minh).\n📝 THÔNG TIN ĐĂNG KÝ THAM DỰ\n- Đối tượng: Đoàn viên, thanh niên, sinh viên Trường Đại học Ngân hàng TP. Hồ Chí Minh.\n- Hình thức đăng ký: Điền thông tin tại đường dẫn: https://tinyurl.com/3euzsfbz\n- Thời hạn đăng ký: 20g00 ngày 05/12/2026.\n✨ Các bạn sinh viên quan tâm vui lòng đăng ký tham dự đúng thời hạn để cùng hòa mình vào không khí của\n💙 Tuổi trẻ HUB – Bản lĩnh, tri thức, tự hào tiếp bước!\n#TuoiTreHUB #TamNhinXuyenTheKy2026"
         },
         {
@@ -770,8 +769,8 @@
 
       var SECTIONS = [
         { key: "muc1", name: "Mục I", posts: [] },
-        { key: "muc2", name: "Mục II", posts: ["nganhang", "ibc", "sts", "saigonisb-logistics", "tuyengiao-tamnhin"] },
-        { key: "muc3", name: "Mục III", posts: ["bee"] },
+        { key: "muc2", name: "Mục II", posts: ["nganhang", "ibc", "sts", "saigonisb-logistics"] },
+        { key: "muc3", name: "Mục III", posts: ["bee", "tuyengiao-tamnhin"] },
         { key: "muc4", name: "Mục IV", posts: ["ctxh", "xtn2027"] },
         { key: "muc5", name: "Mục V", posts: ["danca", "saigonisb", "sara"] },
         { key: "canxacdinh", name: "Cần bạn xác định", posts: ["qtkd", "yfc", "vocotruyen", "b4t-hocbong", "b4t-kltn", "ktqt-hocbong", "faac-mgen"] },
@@ -993,7 +992,9 @@
       var toTopBtn = document.getElementById("toTopBtn");
       function syncToTop() {
         var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-        toTopBtn.classList.toggle("show", y > 300);
+        var show = y > 300;
+        toTopBtn.hidden = !show;
+        toTopBtn.classList.toggle("show", show);
       }
       window.addEventListener("scroll", syncToTop, { passive: true });
       syncToTop();
