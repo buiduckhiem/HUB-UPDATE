@@ -18,45 +18,49 @@
     <title>HUB UPDATE</title>
     <style>
       :root {
-        --bg: #edf1f6;
-        --page-bg: linear-gradient(165deg, #f6f8fb 0%, #e9eef5 55%, #dfe8f1 100%);
+        --bg: #d8dfe9;
+        --page-bg: linear-gradient(165deg, #e6ebf2 0%, #d5dde8 55%, #c6d2e0 100%);
         --ink: #191d23;
         --ink-2: #4d5764;
-        --ink-3: #85909c;
-        --line: #d9dfe7;
-        --link: #1f6fd6;
-        --accent: #1f6fd6;
-        --accent-strong: #185cb4;
-        --accent-soft: rgba(31, 111, 214, 0.10);
-        --accent-ink: #ffffff;
-        --hover: rgba(255, 255, 255, 0.82);
-        --glass: rgba(255, 255, 255, 0.58);
-        --glass-border: rgba(255, 255, 255, 0.75);
-        --fade: rgba(241, 245, 249, 0.97);
-        --shadow: 0 10px 30px rgba(31, 45, 61, 0.10);
-        --shadow-lift: 0 16px 36px rgba(31, 45, 61, 0.16);
-        --tab-shadow: 0 6px 16px rgba(31, 111, 214, 0.35);
+        --ink-3: #6d7885;
+        --line: #b9c4d3;
+        --link: #B45309;
+        --accent: #F59E0B;
+        --accent-strong: #D97706;
+        --accent-soft: rgba(245, 158, 11, 0.12);
+        --accent-ink: #1C1305;
+        --hover: rgba(255, 255, 255, 0.9);
+        --glass: rgba(255, 255, 255, 0.62);
+        --glass-border: rgba(100, 116, 139, 0.42);
+        --fade: rgba(244, 246, 249, 0.97);
+        --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 6px rgba(31, 45, 61, 0.09), 0 12px 30px rgba(31, 45, 61, 0.12);
+        --shadow-lift: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 10px rgba(31, 45, 61, 0.11), 0 18px 40px rgba(31, 45, 61, 0.15);
+        --tab-shadow: 0 2px 8px rgba(245, 158, 11, 0.30);
+        --amber: #F59E0B;
+        --search-bg: rgba(255, 255, 255, 0.62);
         color-scheme: light;
       }
       :root[data-theme="dark"] {
-        --bg: #12151b;
-        --page-bg: linear-gradient(165deg, #1b202a 0%, #141821 55%, #0f1218 100%);
-        --ink: #edf0f4;
-        --ink-2: #aeb7c2;
-        --ink-3: #7e8894;
-        --line: #2c333f;
-        --link: #6aa9e8;
-        --accent: #6aa9e8;
-        --accent-strong: #8dbdf0;
-        --accent-soft: rgba(106, 169, 232, 0.16);
-        --accent-ink: #0d1522;
-        --hover: rgba(255, 255, 255, 0.10);
-        --glass: rgba(255, 255, 255, 0.06);
-        --glass-border: rgba(255, 255, 255, 0.13);
-        --fade: rgba(23, 27, 35, 0.97);
-        --shadow: 0 10px 30px rgba(0, 0, 0, 0.38);
-        --shadow-lift: 0 16px 36px rgba(0, 0, 0, 0.52);
-        --tab-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+        --bg: rgb(11, 13, 18);
+        --page-bg: linear-gradient(165deg, #151923 0%, rgb(11, 13, 18) 55%, #070a0e 100%);
+        --ink: #F5F7F6;
+        --ink-2: #A8B0AC;
+        --ink-3: #9AA5A1;
+        --line: #252a35;
+        --link: #F59E0B;
+        --accent: #F59E0B;
+        --accent-strong: #FBBF24;
+        --accent-soft: rgba(245, 158, 11, 0.16);
+        --accent-ink: #171106;
+        --hover: rgba(255, 255, 255, 0.07);
+        --glass: oklch(0.23 0.015 260 / 0.94);
+        --glass-border: oklch(1 0 0 / 0.12);
+        --fade: rgba(28, 30, 35, 0.97);
+        --shadow: inset 0 1px 0 oklch(1 0 0 / 0.16), 0 20px 50px oklch(0 0 0 / 0.3);
+        --shadow-lift: inset 0 1px 0 oklch(1 0 0 / 0.16), 0 24px 54px oklch(0 0 0 / 0.38);
+        --tab-shadow: 0 2px 8px rgba(245, 158, 11, 0.25);
+        --amber: #F59E0B;
+        --search-bg: oklch(0.23 0.015 260 / 0.94);
         color-scheme: dark;
       }
       * { box-sizing: border-box; }
@@ -122,20 +126,74 @@
       .tab:active { transform: scale(.98); }
       .tab[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); box-shadow: var(--tab-shadow); }
       .tab[aria-selected="true"]:hover { background: var(--accent-strong); color: var(--accent-ink); }
-      .tab:focus-visible, .toggle:focus-visible, .back:focus-visible, .section-row:focus-visible, .theme-btn:focus-visible, .to-top:focus-visible, a:focus-visible {
-        outline: 2px solid var(--link); outline-offset: 2px;
+      .tab:focus-visible, .toggle:focus-visible, .back:focus-visible, .section-row:focus-visible, .theme-btn:focus-visible, .to-top:focus-visible, .search-clear:focus-visible, a:focus-visible {
+        outline: 2px solid var(--amber); outline-offset: 2px;
       }
 
-      /* ---- Posts (khung kính) ---- */
-      #view-news, #drl-list, #drl-detail { padding-top: 20px; }
+      /* ---- Thanh tìm kiếm (viên thuốc, điểm nhấn cam hổ phách) ---- */
+      .search-bar {
+        display: flex; align-items: center; gap: 10px;
+        margin-top: 14px; padding: 5px 6px 5px 18px;
+        background: var(--search-bg);
+        -webkit-backdrop-filter: blur(14px) saturate(1.3);
+        backdrop-filter: blur(14px) saturate(1.3);
+        border: 1px solid var(--glass-border);
+        border-radius: 999px;
+        box-shadow: var(--shadow);
+        transition: border-color .25s ease, box-shadow .25s ease;
+      }
+      .search-bar:focus-within {
+        border-color: var(--amber);
+        box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22), var(--shadow);
+      }
+      .search-icon { width: 19px; height: 19px; flex: none; color: var(--ink-3); }
+      .search-bar:focus-within .search-icon { color: var(--amber); }
+      .search-input {
+        flex: 1; min-width: 0; border: 0; outline: none; background: transparent;
+        font: inherit; font-size: .98rem; color: var(--ink);
+        padding: 8px 0;
+        -webkit-appearance: none; appearance: none;
+      }
+      .search-input::placeholder { color: var(--ink-3); }
+      .search-clear {
+        appearance: none; cursor: pointer; flex: none;
+        width: 30px; height: 30px; border-radius: 50%; border: 0;
+        display: inline-flex; align-items: center; justify-content: center;
+        background: var(--accent-soft); color: var(--ink-2);
+        transition: color .2s ease, transform .15s ease;
+      }
+      .search-clear:hover { color: var(--ink); }
+      .search-clear:active { transform: scale(.92); }
+      .search-clear svg { width: 15px; height: 15px; }
+      .search-count { margin: 0 2px 14px; color: var(--ink-2); font-size: .92rem; font-weight: 600; }
+      .search-count:empty { display: none; }
+      .result-post { cursor: pointer; }
+
+      /* ---- Nhãn mục ĐRL trên thẻ kết quả tìm kiếm ---- */
+      .muc-chip {
+        position: absolute; top: -9px; left: 18px; z-index: 2;
+        padding: 3px 10px; border-radius: 999px;
+        background: var(--amber); color: #14100a;
+        font-size: .66rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; line-height: 1.45;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.20);
+        pointer-events: none;
+      }
+
+      /* ---- Posts (kính ChessPlayX: mờ trong, bo góc lớn, gần như phẳng) ---- */
+      #view-news, #view-search, #drl-list, #drl-detail { padding-top: 20px; }
       .post {
+        position: relative;
         padding: 22px 24px; margin: 0 0 18px;
         background: var(--glass);
         -webkit-backdrop-filter: blur(14px) saturate(1.3);
         backdrop-filter: blur(14px) saturate(1.3);
         border: 1px solid var(--glass-border);
-        border-radius: 20px;
+        border-radius: 28px;
         box-shadow: var(--shadow);
+        transition: box-shadow .45s ease;
+      }
+      .post.flash {
+        box-shadow: 0 0 0 2px var(--amber), 0 0 30px rgba(245, 158, 11, 0.45);
       }
       .page-name { font-weight: 700; font-size: .98rem; }
       .page-name a { color: var(--ink); text-underline-offset: 3px; }
@@ -155,7 +213,7 @@
         display: inline-flex; align-items: center; gap: 6px;
         padding: 7px 15px; border-radius: 999px;
         border: 1px solid var(--line);
-        background: var(--accent-soft); color: var(--accent);
+        background: var(--accent-soft); color: var(--link);
         font-size: .9rem; font-weight: 600;
         transition: border-color .25s ease, background-color .25s ease, transform .15s ease;
       }
@@ -200,7 +258,7 @@
         -webkit-backdrop-filter: blur(14px) saturate(1.3);
         backdrop-filter: blur(14px) saturate(1.3);
         border: 1px solid var(--glass-border);
-        border-radius: 16px;
+        border-radius: 24px;
         box-shadow: var(--shadow);
         transition: transform .2s ease, box-shadow .25s ease, background-color .25s ease;
       }
@@ -227,7 +285,7 @@
         background: var(--glass);
         -webkit-backdrop-filter: blur(14px) saturate(1.3);
         backdrop-filter: blur(14px) saturate(1.3);
-        color: var(--accent); font-size: .93rem; font-weight: 600;
+        color: var(--link); font-size: .93rem; font-weight: 600;
         box-shadow: var(--shadow);
         transition: border-color .25s ease, transform .2s ease, box-shadow .25s ease;
       }
@@ -243,11 +301,11 @@
         -webkit-backdrop-filter: blur(14px) saturate(1.3);
         backdrop-filter: blur(14px) saturate(1.3);
         border: 1px solid var(--glass-border);
-        border-radius: 20px;
+        border-radius: 28px;
         box-shadow: var(--shadow);
       }
 
-      /* ---- Nút quay về đầu trang (kính) ---- */
+      /* ---- Nút quay về đầu trang ---- */
       .to-top {
         appearance: none; cursor: pointer;
         position: fixed; right: 14px; bottom: 20px; z-index: 50;
@@ -255,8 +313,8 @@
         display: inline-flex; align-items: center; justify-content: center;
         color: var(--accent);
         background: var(--glass);
-        -webkit-backdrop-filter: blur(16px) saturate(1.4);
-        backdrop-filter: blur(16px) saturate(1.4);
+        -webkit-backdrop-filter: blur(14px) saturate(1.3);
+        backdrop-filter: blur(14px) saturate(1.3);
         border: 1px solid var(--glass-border);
         box-shadow: var(--shadow-lift);
         transform: translateY(12px);
@@ -271,6 +329,37 @@
         .to-top { right: auto; left: calc(50% + 356px); }
       }
 
+      /* ---- Chế độ tối: độ trong suốt đo thật từ ChessPlayX ----
+         Thẻ bài: kiểu card "Against AI" — trắng 7%, không backdrop-filter,
+         viền trắng 10%, bo 28px, bóng inset trắng 12% ở mép trên.
+         Panel (tìm kiếm, tab, hàng mục ĐRL, các nút kính): kiểu sidebar —
+         nền oklch(0.23 0.015 260 / 0.94) qua biến --glass/--search-bg,
+         blur(32px) saturate(1.8), viền trắng 12%, bóng qua --shadow. */
+      :root[data-theme="dark"] .post {
+        background: oklch(1 0 0 / 0.07);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        border-color: oklch(1 0 0 / 0.1);
+        border-radius: 28px;
+        box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.12);
+      }
+      :root[data-theme="dark"] .post.flash {
+        box-shadow: 0 0 0 2px var(--amber), 0 0 30px rgba(245, 158, 11, 0.45);
+      }
+      :root[data-theme="dark"] .search-bar,
+      :root[data-theme="dark"] .tabs,
+      :root[data-theme="dark"] .section-row,
+      :root[data-theme="dark"] .theme-btn,
+      :root[data-theme="dark"] .back,
+      :root[data-theme="dark"] .none-note,
+      :root[data-theme="dark"] .to-top {
+        -webkit-backdrop-filter: blur(32px) saturate(1.8);
+        backdrop-filter: blur(32px) saturate(1.8);
+      }
+      :root[data-theme="dark"] .search-bar,
+      :root[data-theme="dark"] .tabs { border-radius: 30px; }
+      :root[data-theme="dark"] .section-row:hover { background: oklch(0.28 0.015 260 / 0.94); }
+
       [hidden] { display: none !important; }
 
       @media (prefers-reduced-motion: reduce) {
@@ -283,7 +372,7 @@
         .tab { font-size: .88rem; padding: 9px 8px; gap: 6px; }
         .tab svg { width: 16px; height: 16px; }
         .theme-btn { width: 38px; height: 38px; }
-        .post { padding: 18px; border-radius: 18px; }
+        .post { padding: 18px; border-radius: 24px; }
       }
     </style>
   </head>
@@ -297,6 +386,14 @@
         </button>
       </div>
 
+      <div class="search-bar">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" class="search-input" id="searchInput" placeholder="Tìm kiếm bài đăng, sự kiện…" aria-label="Tìm kiếm bài đăng" autocomplete="off" inputmode="search" />
+        <button type="button" class="search-clear" id="searchClear" aria-label="Xóa tìm kiếm" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
       <nav class="tabs" role="tablist" aria-label="Chế độ xem">
         <button type="button" class="tab" id="tab-news" role="tab" aria-selected="true" aria-controls="view-news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8z"/></svg><span>Những tin mới nhất</span></button>
         <button type="button" class="tab" id="tab-drl" role="tab" aria-selected="false" aria-controls="view-drl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg><span>Phân loại theo mục ĐRL</span></button>
@@ -307,6 +404,11 @@
       <section id="view-drl" role="tabpanel" aria-labelledby="tab-drl" hidden>
         <div id="drl-list"></div>
         <div id="drl-detail" hidden></div>
+      </section>
+
+      <section id="view-search" aria-label="Kết quả tìm kiếm" hidden>
+        <p class="search-count" id="searchCount" role="status"></p>
+        <div id="searchResults"></div>
       </section>
 
     </main>
@@ -1344,6 +1446,135 @@
           btn.setAttribute("aria-expanded", "true");
           if (label) label.textContent = "Thu gọn";
         }
+      });
+
+      /* ---- Tìm kiếm ----
+         Tìm trong tên trang + tiêu đề + nội dung của mọi bài, không phân
+         biệt dấu tiếng Việt. Mục của bài lấy từ SECTIONS (chỉ muc1–muc5);
+         bài thuộc "canxacdinh" hoặc chỉ ở tab chính thì coi như không mục. */
+      var postSection = {};
+      SECTIONS.forEach(function (s) {
+        if (s.isNotes || s.key === "canxacdinh") return;
+        s.posts.forEach(function (id) { postSection[id] = s; });
+      });
+
+      function normalizeText(s) {
+        return (s || "").toLowerCase().normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/đ/g, "d");
+      }
+      var searchIndex = {};
+      POSTS.forEach(function (p) {
+        searchIndex[p.id] = normalizeText(p.pageName + " " + p.headline + " " + p.text);
+      });
+
+      var searchInput = document.getElementById("searchInput");
+      var searchClear = document.getElementById("searchClear");
+      var viewSearch = document.getElementById("view-search");
+      var searchCount = document.getElementById("searchCount");
+      var searchResults = document.getElementById("searchResults");
+      var searching = false;
+
+      function searchPostHTML(p) {
+        var sec = postSection[p.id];
+        var chip = sec ? '<span class="muc-chip">' + esc(sec.name) + "</span>" : "";
+        return '<article class="post result-post" data-jump="' + p.id + '">' + chip +
+          '<div class="page-name"><a href="' + p.pageUrl + '" target="_blank" rel="noopener noreferrer">' + esc(p.pageName) + "</a></div>" +
+          bodyHTML(p, "search-" + p.id) +
+          '<p class="to-post"><a class="post-link" href="' + p.postUrl + '" target="_blank" rel="noopener noreferrer">Đến bài đăng' + ARROW_OUT + "</a></p>" +
+        "</article>";
+      }
+
+      function exitSearch() {
+        searching = false;
+        viewSearch.hidden = true;
+        var newsActive = tabNews.getAttribute("aria-selected") === "true";
+        viewNews.hidden = !newsActive;
+        viewDrl.hidden = newsActive;
+        fitClamps(newsActive ? viewNews : viewDrl);
+      }
+
+      function renderSearch() {
+        searchClear.hidden = !searchInput.value;
+        var q = normalizeText(searchInput.value).trim();
+        if (!q) {
+          if (searching) exitSearch();
+          return;
+        }
+        var tokens = q.split(/\s+/);
+        var matches = sorted.filter(function (p) {
+          var hay = searchIndex[p.id];
+          return tokens.every(function (t) { return hay.indexOf(t) !== -1; });
+        });
+        searching = true;
+        viewNews.hidden = true;
+        viewDrl.hidden = true;
+        viewSearch.hidden = false;
+        searchCount.textContent = matches.length ? "Tìm thấy " + matches.length + " bài" : "";
+        searchResults.innerHTML = matches.length
+          ? matches.map(searchPostHTML).join("")
+          : '<div class="none-note">Không tìm thấy bài nào khớp với từ khóa.</div>';
+        fitClamps(viewSearch);
+      }
+
+      searchInput.addEventListener("input", renderSearch);
+      searchInput.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && searchInput.value) {
+          searchInput.value = "";
+          renderSearch();
+        }
+      });
+      searchClear.addEventListener("click", function () {
+        searchInput.value = "";
+        renderSearch();
+        searchInput.focus();
+      });
+      /* Đang tìm mà bấm chuyển tab thì thoát tìm kiếm, về giao diện thường */
+      tabNews.addEventListener("click", function () {
+        if (searching) { searchInput.value = ""; searchClear.hidden = true; exitSearch(); }
+      });
+      tabDrl.addEventListener("click", function () {
+        if (searching) { searchInput.value = ""; searchClear.hidden = true; exitSearch(); }
+      });
+
+      function flashCard(bodyEl) {
+        if (!bodyEl) return;
+        var card = bodyEl.closest(".post");
+        if (!card) return;
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        setTimeout(function () {
+          card.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+          card.classList.add("flash");
+          setTimeout(function () { card.classList.remove("flash"); }, 1800);
+        }, 60);
+      }
+
+      /* Bấm vào thẻ kết quả: xóa từ khóa, nhảy tới đúng vị trí của bài —
+         thuộc mục ĐRL thì mở đúng mục đó, không thì về tab tin mới nhất */
+      function jumpToPost(id) {
+        var sec = postSection[id];
+        searchInput.value = "";
+        searchClear.hidden = true;
+        if (sec) {
+          showTab("drl");
+          openSection(sec.key);
+          exitSearchStateOnly();
+          flashCard(document.getElementById("body-drl-" + id));
+        } else {
+          showTab("news");
+          exitSearchStateOnly();
+          flashCard(document.getElementById("body-news-" + id));
+        }
+      }
+      function exitSearchStateOnly() {
+        searching = false;
+        viewSearch.hidden = true;
+      }
+
+      viewSearch.addEventListener("click", function (e) {
+        if (e.target.closest("a") || e.target.closest("[data-toggle]")) return;
+        var card = e.target.closest("[data-jump]");
+        if (card) jumpToPost(card.getAttribute("data-jump"));
       });
     </script>
   </body>
