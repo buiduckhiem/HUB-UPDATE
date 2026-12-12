@@ -1664,5 +1664,18 @@
         if (card) jumpToPost(card.getAttribute("data-jump"));
       });
     </script>
+    <script>
+      /* Thông báo chuyển nhà: chỉ hiện trên trang cũ GitHub Pages */
+      (function () {
+        if (location.hostname.indexOf("github.io") === -1) return;
+        var bar = document.createElement("div");
+        bar.setAttribute("role", "alert");
+        bar.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9999;max-width:min(92vw,560px);padding:14px 18px;border-radius:16px;background:rgba(17,19,26,.92);color:#fff;font:500 15px/1.45 'Be Vietnam Pro',system-ui,sans-serif;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.35);backdrop-filter:blur(12px)";
+        bar.innerHTML = "HUB UPDATE đã chuyển sang địa chỉ mới: " +
+          '<a href="https://hub-update.pages.dev/" style="color:#7dd3fc;font-weight:700;text-decoration:none">hub-update.pages.dev</a>' +
+          "<br>Trang này sẽ không cập nhật nữa, bạn lưu lại địa chỉ mới nhé.";
+        document.body.appendChild(bar);
+      })();
+    </script>
   </body>
 </html>
